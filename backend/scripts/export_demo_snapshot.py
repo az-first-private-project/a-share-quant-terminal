@@ -75,7 +75,7 @@ EXPORTS: list[tuple[str, str]] = [
     ("overview.json", "/api/v1/market/overview"),
     ("market_indices.json", "/api/v1/market/indices?days=60"),
     ("market_sectors.json", "/api/v1/market/sectors"),
-    ("market_index_compare.json", "/api/v1/market/index-compare?window_days=750&chart_days=250"),
+    ("market_index_compare.json", "/api/v1/market/index-compare"),
     ("market_rrg.json", "/api/v1/market/rotation/rrg"),
     ("market_breadth.json", "/api/v1/market/breadth"),
     ("market_sector_rotation.json", "/api/v1/market/rotation/sectors"),

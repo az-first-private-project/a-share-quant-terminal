@@ -48,10 +48,18 @@ def test_build_index_compare_basic_contract() -> None:
     assert result["allocation"]["hl50_current"] is None
     assert result["disclaimer"] == "历史数据回测不代表未来表现，不构成投资建议。"
     assert "相对强弱" in result["risk"]
-    assert len(result["chart"]["history"]) <= 750
+    # 默认折线覆盖全部共同历史；显式 chart_days 时才截断
+    assert len(result["chart"]["history"]) == 300
     dates = [point["date"] for point in result["chart"]["history"]]
     assert dates == sorted(dates)
     assert result["meta"]["common_start"] <= result["meta"]["common_end"]
+
+
+def test_build_index_compare_chart_days_truncates() -> None:
+    result = build_index_compare(_rows(), chart_days=120)
+    history = result["chart"]["history"]
+    assert len(history) == 120
+    assert history[-1]["date"] == result["date"]
 
 
 def test_build_index_compare_zones_and_targets() -> None:

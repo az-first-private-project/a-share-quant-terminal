@@ -1204,7 +1204,7 @@ upsert `fact_paper_portfolio`。`review` 追加：
 | 方法 | 路径 | 说明 | 权限 |
 |---|---|---|---|
 | GET | `/api/v1/market/overview?trade_date=` | 市场状态 + 配置建议 + 一周温度计（V7） | 公开 |
-| GET | `/api/v1/market/index-compare?trade_date=&window_days=` | 创业板50 / 红利低波50 风格轮动（V7） | 公开 |
+| GET | `/api/v1/market/index-compare?trade_date=&window_days=&chart_days=` | 创业板50 / 红利低波50 风格轮动（V7）；`chart_days` 不传时折线覆盖全部共同历史 | 公开 |
 | GET | `/api/v1/market/rotation/rrg?benchmark=&window=&step=&tail=` | 6 指数 vs 基准的 RRG 相对轮动（P1） | 公开 |
 | GET | `/api/v1/market/rotation/sectors?window=&trade_date=` | 行业板块四相位轮动（P2） | 公开 |
 | GET | `/api/v1/market/breadth?trade_date=` | 市场宽度：MA/4%突破/T2108/ERP（P2） | 公开 |

@@ -138,11 +138,12 @@ def build_index_compare(
     trade_date: date | None = None,
     window_days: int = STYLE_ROTATION_WINDOW_DAYS,
     min_periods: int = STYLE_ROTATION_MIN_PERIODS,
-    chart_days: int = STYLE_ROTATION_WINDOW_DAYS,
+    chart_days: int | None = None,
 ) -> dict[str, Any]:
     """把两只指数的日线记录转成页面所需的完整 JSON。
 
     rows: [{index_code, trade_date, close, src?}, ...]
+    chart_days: 折线保留的交易日数；None 表示覆盖全部共同历史。
     """
     frame = pd.DataFrame(list(rows))
     if frame.empty:
@@ -204,11 +205,13 @@ def build_index_compare(
         for code in (CYB50_CODE, HL50_CODE)
     }
     data_date = pivot.index[-1].date()
-    chart = pivot.tail(chart_days)
+    chart = pivot if chart_days is None else pivot.tail(chart_days)
     chart_history = [
         {"date": index.date().isoformat(), "R": round(float(value), 4)}
         for index, value in (chart["cyb50"] / chart["hl50"]).items()
     ]
+    chart_start = chart.index[0].date().isoformat()
+    chart_end = chart.index[-1].date().isoformat()
 
     return {
         "date": data_date.isoformat(),
@@ -233,7 +236,10 @@ def build_index_compare(
         },
         "headline": _headline(zone),
         "chart": {
-            "series_note": "R = 创业板50 收盘点位 ÷ 红利低波50 收盘点位；折线为最近窗口日频序列。",
+            "series_note": (
+                "R = 创业板50 收盘点位 ÷ 红利低波50 收盘点位；"
+                f"折线覆盖 {chart_start} ~ {chart_end} 共 {len(chart_history)} 个交易日。"
+            ),
             "annotations": [
                 f"下阈值 {low:.4f}（{method}）",
                 f"上阈值 {high:.4f}（{method}）",

@@ -488,9 +488,9 @@ async def get_index_compare(
         STYLE_ROTATION_WINDOW_DAYS, ge=250, le=1500,
         description="滚动分位窗口（交易日）",
     ),
-    chart_days: int = Query(
-        STYLE_ROTATION_WINDOW_DAYS, ge=60, le=1500,
-        description="前端折线保留的交易日数",
+    chart_days: Optional[int] = Query(
+        None, ge=60, le=5000,
+        description="前端折线保留的交易日数；不传=全部共同历史",
     ),
     db: AsyncSession = Depends(get_db),
 ) -> dict:

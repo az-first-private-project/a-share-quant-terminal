@@ -400,7 +400,8 @@ export default function IndexComparePage() {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{chart.readout}</p>
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{chart.series_note}</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{chart.readout}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {chart.annotations.map((item) => (
               <span key={item} className="rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[11px] text-muted-foreground">
