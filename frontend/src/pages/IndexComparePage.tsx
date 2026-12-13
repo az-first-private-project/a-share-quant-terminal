@@ -5,9 +5,11 @@
  * 今日读数 → 比价走势 → 持仓建议 → 风险提示。
  * 所有数值由后端 `/market/index-compare` 计算，前端不自行推算 R。
  */
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlertTriangle, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Maximize2, RefreshCw, ZoomIn, ZoomOut } from 'lucide-react'
 import {
+  Brush,
   CartesianGrid,
   ComposedChart,
   Line,
@@ -23,6 +25,7 @@ import { useIndexCompare } from '../hooks/useIndexCompare'
 import RotationCompass from '../components/rotation/RotationCompass'
 import PageHeader from '../components/PageHeader'
 import SectionHeader from '../components/SectionHeader'
+import type { IndexCompareHistoryPoint, IndexCompareThresholds } from '../types/market'
 import {
   ErrorState,
   SkeletonChart,
@@ -108,6 +111,202 @@ function StateRule({
       <p className="mt-1 text-[10px] text-muted-foreground">{condition}</p>
       <p className="mt-1 num text-[12px] text-foreground">{target}</p>
     </div>
+  )
+}
+
+/** 缩放后至少保留的交易日数，避免手柄贴死后无法继续观察 */
+const MIN_VISIBLE_DAYS = 20
+
+/**
+ * 比价走势图：时间范围滑动条 + 放大/缩小/全区间。
+ * 区间状态只在本组件内维护，拖动时不影响页面其它区块重渲染。
+ */
+function RatioChart({
+  history,
+  thresholds,
+}: {
+  history: IndexCompareHistoryPoint[]
+  thresholds: IndexCompareThresholds
+}) {
+  const total = history.length
+  const [range, setRange] = useState<{ start: number; end: number } | null>(null)
+
+  const [start, end] = useMemo(() => {
+    if (total === 0) return [0, 0] as const
+    const rawStart = Math.min(Math.max(range?.start ?? 0, 0), total - 1)
+    const rawEnd = Math.min(Math.max(range?.end ?? total - 1, 0), total - 1)
+    return rawStart <= rawEnd ? ([rawStart, rawEnd] as const) : ([rawEnd, rawStart] as const)
+  }, [range, total])
+
+  const stat = useMemo(() => {
+    let min = Number.POSITIVE_INFINITY
+    let max = Number.NEGATIVE_INFINITY
+    for (let index = start; index <= end; index += 1) {
+      const value = history[index]?.R
+      if (typeof value !== 'number' || !Number.isFinite(value)) continue
+      if (value < min) min = value
+      if (value > max) max = value
+    }
+    return { min, max }
+  }, [history, start, end])
+
+  if (total === 0) return null
+
+  const span = end - start + 1
+  const visibleRange = stat.max - stat.min
+  // 区间越窄，纵轴需要更多小数位，否则刻度会显示成重复值
+  const yDigits = visibleRange < 0.02 ? 4 : visibleRange < 0.1 ? 3 : 2
+  const compactAxis = span <= 120
+  const tickFormatter = (value: string) => (compactAxis ? value.slice(5) : value.slice(0, 7))
+
+  const applySpan = (nextSpan: number) => {
+    const target = Math.min(total, Math.max(MIN_VISIBLE_DAYS, Math.round(nextSpan)))
+    const center = (start + end) / 2
+    const nextStart = Math.max(0, Math.min(total - target, Math.round(center - (target - 1) / 2)))
+    setRange({ start: nextStart, end: nextStart + target - 1 })
+  }
+
+  const handleBrushChange = (next: { startIndex?: number; endIndex?: number }) => {
+    const nextStart = Math.min(Math.max(next.startIndex ?? 0, 0), total - 1)
+    const nextEnd = Math.min(Math.max(next.endIndex ?? total - 1, 0), total - 1)
+    if (nextStart === start && nextEnd === end) return
+    setRange(
+      nextStart <= nextEnd
+        ? { start: nextStart, end: nextEnd }
+        : { start: nextEnd, end: nextStart },
+    )
+  }
+
+  return (
+    <>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[11px] leading-relaxed text-muted-foreground">
+          拖动下方滑动条左右手柄选择区间，拖动中间可平移
+          <span className="mx-1.5 text-border">|</span>
+          当前 <span className="num text-foreground">{history[start].date}</span> ~{' '}
+          <span className="num text-foreground">{history[end].date}</span>
+          <span className="mx-1" />
+          <span className="num text-foreground">{span}</span> 个交易日
+        </p>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => applySpan(span * 0.7)}
+            disabled={span <= MIN_VISIBLE_DAYS}
+            title={`放大（区间缩短至约 ${Math.max(MIN_VISIBLE_DAYS, Math.round(span * 0.7))} 个交易日）`}
+          >
+            <ZoomIn className="h-3.5 w-3.5" />
+            放大
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => applySpan(span / 0.7)}
+            disabled={span >= total}
+            title={`缩小（区间扩大至约 ${Math.min(total, Math.round(span / 0.7))} 个交易日）`}
+          >
+            <ZoomOut className="h-3.5 w-3.5" />
+            缩小
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setRange(null)}
+            disabled={span >= total}
+            title="恢复全部历史区间"
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+            全区间
+          </button>
+        </div>
+      </div>
+      <div className="h-[392px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={history} margin={{ top: 8, right: 18, bottom: 4, left: 0 }}>
+            <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
+            <XAxis
+              dataKey="date"
+              tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
+              tickFormatter={tickFormatter}
+              minTickGap={48}
+              interval="preserveStartEnd"
+              axisLine={{ stroke: 'var(--color-border)' }}
+              tickLine={false}
+            />
+            <YAxis
+              domain={[
+                (dataMin: number) => Math.min(dataMin, thresholds.low),
+                (dataMax: number) => Math.max(dataMax, thresholds.high),
+              ]}
+              tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
+              tickFormatter={(value: number) => value.toFixed(yDigits)}
+              width={46}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              formatter={(value) => [Number(value).toFixed(4), 'R']}
+              labelFormatter={(label) => `交易日 ${label}`}
+              contentStyle={{
+                background: 'var(--color-card)',
+                border: '1px solid var(--color-border)',
+                borderRadius: 10,
+                fontSize: 12,
+              }}
+            />
+            <ReferenceArea
+              y1={thresholds.low}
+              y2={thresholds.high}
+              fill="var(--color-brass)"
+              fillOpacity={0.08}
+            />
+            <ReferenceLine
+              y={thresholds.low}
+              stroke="var(--color-down)"
+              strokeDasharray="6 4"
+              label={{
+                value: `下界 ${thresholds.low.toFixed(4)}`,
+                position: 'insideBottomLeft',
+                fill: 'var(--color-muted-foreground)',
+                fontSize: 11,
+              }}
+            />
+            <ReferenceLine
+              y={thresholds.high}
+              stroke="var(--color-up)"
+              strokeDasharray="6 4"
+              label={{
+                value: `上界 ${thresholds.high.toFixed(4)}`,
+                position: 'insideTopLeft',
+                fill: 'var(--color-muted-foreground)',
+                fontSize: 11,
+              }}
+            />
+            <Line
+              type="monotone"
+              dataKey="R"
+              stroke="var(--color-brass)"
+              strokeWidth={2}
+              dot={false}
+              isAnimationActive={false}
+            />
+            <Brush
+              dataKey="date"
+              height={26}
+              travellerWidth={8}
+              startIndex={start}
+              endIndex={end}
+              onChange={handleBrushChange}
+              fill="var(--color-muted)"
+              stroke="var(--color-brass)"
+              // 手柄自带的日期标签在区间贴边时会被 SVG 裁切；精确区间已在上方实时显示
+              tickFormatter={() => ''}
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+    </>
   )
 }
 
@@ -328,78 +527,10 @@ export default function IndexComparePage() {
         <SectionHeader
           index="03"
           title="比价走势"
-          hint="铜色线为 R；虚线为滚动阈值；中间色带为均衡区"
+          hint="铜色线为 R；虚线为滚动阈值；拖动下方滑动条选择观察区间"
         />
         <div className="card p-4 sm:p-5">
-          <div className="h-[340px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chart.history} margin={{ top: 8, right: 18, bottom: 4, left: 0 }}>
-                <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-                <XAxis
-                  dataKey="date"
-                  tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
-                  tickFormatter={(value: string) => value.slice(0, 7)}
-                  minTickGap={48}
-                  axisLine={{ stroke: 'var(--color-border)' }}
-                  tickLine={false}
-                />
-                <YAxis
-                  domain={['auto', 'auto']}
-                  tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
-                  tickFormatter={(value: number) => value.toFixed(2)}
-                  width={46}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  formatter={(value) => [Number(value).toFixed(4), 'R']}
-                  labelFormatter={(label) => `交易日 ${label}`}
-                  contentStyle={{
-                    background: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 10,
-                    fontSize: 12,
-                  }}
-                />
-                <ReferenceArea
-                  y1={thresholds.low}
-                  y2={thresholds.high}
-                  fill="var(--color-brass)"
-                  fillOpacity={0.08}
-                />
-                <ReferenceLine
-                  y={thresholds.low}
-                  stroke="var(--color-down)"
-                  strokeDasharray="6 4"
-                  label={{
-                    value: `下界 ${thresholds.low.toFixed(4)}`,
-                    position: 'insideBottomLeft',
-                    fill: 'var(--color-muted-foreground)',
-                    fontSize: 11,
-                  }}
-                />
-                <ReferenceLine
-                  y={thresholds.high}
-                  stroke="var(--color-up)"
-                  strokeDasharray="6 4"
-                  label={{
-                    value: `上界 ${thresholds.high.toFixed(4)}`,
-                    position: 'insideTopLeft',
-                    fill: 'var(--color-muted-foreground)',
-                    fontSize: 11,
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="R"
-                  stroke="var(--color-brass)"
-                  strokeWidth={2}
-                  dot={false}
-                  isAnimationActive={false}
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
+          <RatioChart history={chart.history} thresholds={thresholds} />
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{chart.series_note}</p>
           <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{chart.readout}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
