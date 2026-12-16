@@ -19,8 +19,8 @@ export default function RotationMethodology({
   ]))
 
   return (
-    <details className="card p-4">
-      <summary className="cursor-pointer text-[12px] font-medium text-foreground">
+    <details className="card p-4 sm:p-5">
+      <summary className="cursor-pointer text-[13px] font-medium text-foreground">
         口径与风险
       </summary>
       <div className="mt-3 space-y-1.5 text-[11px] leading-relaxed text-muted-foreground">

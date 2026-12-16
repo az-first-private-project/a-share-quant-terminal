@@ -243,7 +243,7 @@ export default function Markdown({ text, className = '' }: MarkdownProps) {
       const key = `table-${blockIndex++}`
       blocks.push(
         <div key={key} className="my-3 max-w-full overflow-x-auto rounded-lg border border-border/60">
-          <table className="w-full min-w-[420px] border-collapse text-[12.5px] leading-relaxed">
+          <table className="w-full min-w-[420px] border-collapse text-[13px] leading-relaxed">
             <thead className="bg-muted/50">
               <tr>
                 {headers.map((header, cellIndex) => (

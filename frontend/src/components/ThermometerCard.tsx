@@ -100,8 +100,8 @@ function TemperatureBar({ point }: { point: MarketThermometer['series'][number] 
           style={{ height: `${height}%`, backgroundColor: color }}
         />
       </div>
-      <span className="text-[10px] text-muted-foreground">{point.label}</span>
-      <span className="num text-[10px] text-muted-foreground/80">{point.date.slice(5)}</span>
+      <span className="text-[11px] text-muted-foreground">{point.label}</span>
+      <span className="num text-[11px] text-muted-foreground/80">{point.date.slice(5)}</span>
     </div>
   )
 }
@@ -185,7 +185,7 @@ export default function ThermometerCard({
           <p className="num text-[11px] text-muted-foreground">
             {thermometer.series[thermometer.series.length - 1]?.date ?? '—'}
           </p>
-          <p className="text-[10px] text-muted-foreground">近 5 个交易日</p>
+          <p className="text-[11px] text-muted-foreground">近 5 个交易日</p>
         </div>
       </div>
 
@@ -234,7 +234,7 @@ export default function ThermometerCard({
           return (
             <span
               key={band.label}
-              className={`rounded-md border px-1 py-1 text-center text-[10px] ${
+              className={`rounded-md border px-1 py-1 text-center text-[11px] ${
                 active ? 'border-transparent font-medium text-foreground' : 'border-border/60 text-muted-foreground'
               }`}
               style={active ? { backgroundColor: band.color, color: '#fff' } : undefined}

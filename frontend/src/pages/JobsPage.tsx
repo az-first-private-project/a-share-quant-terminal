@@ -251,7 +251,7 @@ export default function JobsPage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="max-w-7xl mx-auto px-4 py-6 space-y-6"
+      className="page-shell space-y-6"
     >
       {/* ========== 标题栏 ========== */}
       <PageHeader
@@ -315,11 +315,12 @@ export default function JobsPage() {
         }
       />
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="seg w-fit" role="group" aria-label="任务视图">
         <button
           type="button"
           onClick={() => setTab('jobs')}
-          className={tab === 'jobs' ? 'btn btn-sm h-8' : 'btn btn-sm h-8 opacity-60'}
+          data-active={tab === 'jobs'}
+          className="seg-item"
           aria-pressed={tab === 'jobs'}
         >
           任务监控
@@ -327,7 +328,8 @@ export default function JobsPage() {
         <button
           type="button"
           onClick={() => setTab('health')}
-          className={tab === 'health' ? 'btn btn-sm h-8' : 'btn btn-sm h-8 opacity-60'}
+          data-active={tab === 'health'}
+          className="seg-item"
           aria-pressed={tab === 'health'}
         >
           数据源健康
@@ -345,7 +347,7 @@ export default function JobsPage() {
 
       <div className={tab === 'jobs' ? 'contents' : 'hidden'}>
       {keyPanelOpen && (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
+        <div className="inset flex flex-wrap items-center gap-2 px-3 py-2">
           <span className="text-[11px] text-muted-foreground">
             管理密钥（<span className="font-mono">backend/.env</span> 的 ADMIN_API_KEY）
           </span>

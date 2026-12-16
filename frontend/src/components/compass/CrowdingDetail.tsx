@@ -24,19 +24,19 @@ function r(value: number | null | undefined): string {
 
 function Metric({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="border border-border/60 px-3 py-2.5">
-      <div className="text-[9px] tracking-[0.08em] text-muted-foreground">{label}</div>
-      <div className="mt-1 font-mono text-[16px] leading-none">{value}</div>
-      {sub && <div className="mt-1 text-[9px] text-muted-foreground">{sub}</div>}
+    <div className="inset px-3 py-3">
+      <div className="text-[11px] tracking-[0.06em] text-muted-foreground">{label}</div>
+      <div className="mt-1.5 font-mono text-[16px] leading-none">{value}</div>
+      {sub && <div className="mt-1.5 text-[11px] leading-4 text-muted-foreground">{sub}</div>}
     </div>
   )
 }
 
 function SectionTitle({ title, hint }: { title: string; hint?: string }) {
   return (
-    <div className="mb-2 flex items-baseline justify-between gap-3">
-      <h3 className="text-[11px] font-semibold tracking-[0.1em]">{title}</h3>
-      {hint && <span className="text-[9px] text-muted-foreground">{hint}</span>}
+    <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <h3 className="text-[12px] font-semibold tracking-[0.06em]">{title}</h3>
+      {hint && <span className="text-[11px] text-muted-foreground">{hint}</span>}
     </div>
   )
 }
@@ -70,7 +70,7 @@ export default function CrowdingDetail({
             onClick={onClose}
           />
           <motion.aside
-            className="fixed inset-y-0 right-0 z-50 w-[min(620px,96vw)] overflow-auto border-l border-border bg-background p-6 shadow-2xl"
+            className="fixed inset-y-0 right-0 z-50 w-[min(620px,96vw)] overflow-auto border-l border-border bg-card p-5 shadow-2xl sm:p-6"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -84,7 +84,7 @@ export default function CrowdingDetail({
                 <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em]">
                   {detail?.sector.sector_name ?? sectorCode}
                 </h3>
-                <div className="mt-1 font-mono text-[10px] text-muted-foreground">
+                <div className="mt-1 font-mono text-[11px] text-muted-foreground">
                   {sectorCode}
                   {detail && ` · ${detail.trade_date}`}
                 </div>
@@ -92,7 +92,7 @@ export default function CrowdingDetail({
               <button
                 type="button"
                 onClick={onClose}
-                className="border border-border p-1.5 text-muted-foreground hover:text-foreground"
+                className="btn btn-sm shrink-0"
                 aria-label="关闭"
               >
                 <X className="h-3.5 w-3.5" />
@@ -152,7 +152,7 @@ export default function CrowdingDetail({
                       <Metric label="20 日均额" value={formatYi(detail.sector.etf_adv20)} />
                     </div>
                   ) : (
-                    <p className="border border-dashed border-border px-3 py-3 text-[11px] text-muted-foreground">
+                    <p className="rounded-xl border border-dashed border-border px-3.5 py-3 text-[11px] leading-5 text-muted-foreground">
                       {isIndex
                         ? '指数无主映射 ETF，可通过跟踪该指数的场内 ETF 执行。'
                         : '暂无主映射 ETF，该板块不能直接通过 ETF 执行。'}
@@ -164,12 +164,12 @@ export default function CrowdingDetail({
                   <SectionTitle title="口径说明" />
                   <ul className="space-y-1.5">
                     {detail.definitions.map((item) => (
-                      <li key={item.key} className="text-[10px] leading-5 text-muted-foreground">
+                      <li key={item.key} className="text-[11px] leading-5 text-muted-foreground">
                         <b className="font-medium text-foreground">{item.label}</b>：{item.note}
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-[10px] leading-5 text-muted-foreground">
+                  <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
                     板块与指数估值均为成分股聚合结果，不构成个股推荐或买卖建议。
                   </p>
                 </div>

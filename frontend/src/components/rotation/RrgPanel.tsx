@@ -112,7 +112,7 @@ function RrgTooltip({
           20 日超额 <span className="num text-foreground">{fmtSigned(item.excess)}</span>
         </p>
       )}
-      <p className="mt-1 text-[10px] text-muted-foreground/80">{item.date}</p>
+      <p className="mt-1 text-[11px] text-muted-foreground/80">{item.date}</p>
     </div>
   )
 }
@@ -198,7 +198,7 @@ export default function RrgPanel({
         </div>
         <div className="text-right">
           <p className="num text-[11px] text-muted-foreground">{rrg.as_of}</p>
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground">
             基准 {rrg.benchmark_name} · 窗口 {rrg.window} · 尾巴 {rrg.tail}
           </p>
         </div>
@@ -218,7 +218,7 @@ export default function RrgPanel({
               dataKey="x"
               name="RS-Ratio"
               domain={[domain.minX, domain.maxX]}
-              tick={{ fontSize: 10, fill: 'var(--color-muted-foreground)' }}
+              tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
               tickFormatter={(value) => Number(value).toFixed(0)}
               axisLine={{ stroke: 'var(--color-border)' }}
               tickLine={false}
@@ -228,7 +228,7 @@ export default function RrgPanel({
               dataKey="y"
               name="RS-Momentum"
               domain={[domain.minY, domain.maxY]}
-              tick={{ fontSize: 10, fill: 'var(--color-muted-foreground)' }}
+              tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
               tickFormatter={(value) => Number(value).toFixed(0)}
               width={42}
               axisLine={false}
@@ -247,7 +247,7 @@ export default function RrgPanel({
                   value: QUADRANT_LABELS[quadrant.key],
                   position: quadrant.labelPosition,
                   fill: 'var(--color-muted-foreground)',
-                  fontSize: 10,
+                  fontSize: 11,
                 }}
               />
             ))}
@@ -263,7 +263,7 @@ export default function RrgPanel({
         {rrg.series.map((series) => (
           <span
             key={series.code}
-            className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[10px] text-muted-foreground"
+            className="badge gap-1.5"
           >
             <span
               aria-hidden="true"
@@ -283,7 +283,7 @@ export default function RrgPanel({
         <table className="w-full min-w-[560px] border-collapse text-left">
           <caption className="sr-only">RRG 各指数最新 RS-Ratio、RS-Momentum、象限与 20 日超额</caption>
           <thead>
-            <tr className="border-b border-border/60 text-[10px] text-muted-foreground">
+            <tr className="border-b border-border bg-muted/25 text-[11px] text-muted-foreground">
               <th className="py-2 pr-3 font-medium">指数</th>
               <th className="px-2 py-2 font-medium">RS-Ratio</th>
               <th className="px-2 py-2 font-medium">RS-Momentum</th>
@@ -293,10 +293,10 @@ export default function RrgPanel({
           </thead>
           <tbody>
             {rrg.series.map((series) => (
-              <tr key={series.code} className="border-b border-border/40 last:border-0">
+              <tr key={series.code} className="border-b border-border/50 last:border-0">
                 <td className="py-2.5 pr-3">
                   <p className="text-[12px] font-medium text-foreground">{series.name}</p>
-                  <p className="num text-[10px] text-muted-foreground">{series.code}</p>
+                  <p className="num text-[11px] text-muted-foreground">{series.code}</p>
                 </td>
                 <td className="px-2 py-2.5 num text-[12px] text-foreground">
                   {series.latest.x.toFixed(2)}
@@ -305,7 +305,7 @@ export default function RrgPanel({
                   {series.latest.y.toFixed(2)}
                 </td>
                 <td className="px-2 py-2.5">
-                  <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${QUADRANT_STYLES[series.latest.quadrant]}`}>
+                  <span className={`rounded-full border px-1.5 py-0.5 text-[11px] ${QUADRANT_STYLES[series.latest.quadrant]}`}>
                     {QUADRANT_LABELS[series.latest.quadrant]}
                   </span>
                 </td>
@@ -319,12 +319,12 @@ export default function RrgPanel({
       </div>
 
       {rrg.missing.length > 0 && (
-        <p className="mt-2 text-[10px] leading-relaxed text-warning">
+        <p className="mt-2 text-[11px] leading-relaxed text-warning">
           未纳入：{rrg.missing.map((item) => `${item.name}（${item.reason}）`).join('；')}
         </p>
       )}
 
-      <details className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+      <details className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer hover:text-foreground">RRG 口径</summary>
         <div className="mt-1 space-y-1">
           {rrg.caveats.map((item) => (

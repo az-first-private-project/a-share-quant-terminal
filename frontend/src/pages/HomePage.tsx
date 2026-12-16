@@ -58,7 +58,7 @@ export default function HomePage() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="page-shell">
         {/* ===== 状态条 ===== */}
         {crawling && (
           <div className="mb-5 flex items-center gap-2.5 rounded-lg border border-brass/30 bg-brass/[0.06] px-4 py-2.5 text-[12px] text-brass-strong">

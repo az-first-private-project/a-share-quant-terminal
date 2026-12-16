@@ -26,7 +26,7 @@ export default function EvidenceList({
     <div className="divide-y divide-border/60">
       {items.map((item) => (
         <div key={item.code} className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 py-2.5">
-          <span className="mt-0.5 rounded border border-border/70 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] leading-4 text-muted-foreground">
+          <span className="mt-0.5 rounded border border-border/70 bg-muted/40 px-1.5 py-0.5 font-mono text-[11px] leading-4 text-muted-foreground">
             {item.code}
           </span>
           <div className="min-w-0">
@@ -37,7 +37,7 @@ export default function EvidenceList({
                 {percentileText(item.percentile)}
               </span>
               <span
-                className={`rounded-full border border-border/70 px-1.5 py-0.5 text-[10px] ${
+                className={`rounded-full border border-border/70 px-1.5 py-0.5 text-[11px] ${
                   item.direction.startsWith('支撑')
                     ? 'text-brass-strong dark:text-brass'
                     : 'text-muted-foreground'

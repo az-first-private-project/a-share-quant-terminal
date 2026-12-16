@@ -12,7 +12,7 @@ function findStep(steps: CompassBudgetStep[], key: string) {
 function DeltaChip({ step, label }: { step?: CompassBudgetStep; label: string }) {
   if (!step || !step.delta) return null
   return (
-    <span className={cn('border border-current/20 px-1.5 py-0.5 font-mono text-[9px]', budgetTone(step.delta))}>
+    <span className={cn('rounded-full border border-current/25 px-2 py-0.5 font-mono text-[11px]', budgetTone(step.delta))}>
       {label} {formatBudgetDelta(step.delta)}
     </span>
   )
@@ -72,13 +72,13 @@ export default function DecisionChain({ data }: { data: CompassToday }) {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
       {nodes.map((node, index) => (
         <Fragment key={node.label}>
-          <div className="border border-border/70 bg-background px-4 py-3">
-            <div className="text-[9px] tracking-[0.1em] text-muted-foreground">{node.label}</div>
-            <div className="mt-1 flex items-baseline gap-1">
+          <div className="inset px-4 py-3.5">
+            <div className="text-[11px] tracking-[0.08em] text-muted-foreground">{node.label}</div>
+            <div className="mt-1.5 flex items-baseline gap-1">
               <span className="font-mono text-[22px] leading-none">{node.value}</span>
-              {node.suffix && <span className="text-[10px] text-muted-foreground">{node.suffix}</span>}
+              {node.suffix && <span className="text-[11px] text-muted-foreground">{node.suffix}</span>}
             </div>
-            <div className="mt-1 text-[10px] leading-5 text-muted-foreground">{node.sub}</div>
+            <div className="mt-1 text-[11px] leading-5 text-muted-foreground">{node.sub}</div>
             {node.chips.some(Boolean) && (
               <div className="mt-2 flex flex-wrap gap-1">{node.chips}</div>
             )}

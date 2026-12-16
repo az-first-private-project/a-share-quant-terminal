@@ -52,7 +52,7 @@ export default function PageHeader({
           <span aria-hidden="true" className="h-px w-6 bg-brass" />
           <span className="eyebrow">{eyebrow}</span>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className={cn('flex flex-wrap items-center gap-2', centered && 'justify-center')}>
           <h1 className={TITLE_CLASS[size]}>{title}</h1>
           {titleAddon}
         </div>
@@ -60,8 +60,8 @@ export default function PageHeader({
         {description && (
           <div
             className={cn(
-              'mt-2 text-[12px] leading-relaxed text-muted-foreground',
-              centered ? 'max-w-lg' : 'max-w-3xl',
+              'mt-2.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground',
+              centered && 'max-w-lg',
             )}
           >
             {description}

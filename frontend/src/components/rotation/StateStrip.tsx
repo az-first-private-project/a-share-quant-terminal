@@ -77,7 +77,7 @@ export default function StateStrip({
         </div>
         <div className="text-right">
           <p className="num text-[11px] text-muted-foreground">{meta.trade_date}</p>
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground">
             {meta.data_quality === 'full' ? '数据完整' : '部分数据未更新'}
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function StateStrip({
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">市场阶段</p>
+          <p className="text-[11px] text-muted-foreground">市场阶段</p>
           {regime && style ? (
             <>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -111,7 +111,7 @@ export default function StateStrip({
         </div>
 
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">持仓配置建议</p>
+          <p className="text-[11px] text-muted-foreground">持仓配置建议</p>
           {allocation ? (
             <>
               <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-border/50">
@@ -142,7 +142,7 @@ export default function StateStrip({
         </div>
 
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">市场温度</p>
+          <p className="text-[11px] text-muted-foreground">市场温度</p>
           <p className="mt-1 flex items-baseline gap-2">
             <span className="readout text-[26px] leading-none text-foreground">
               {thermometer.current_temp ?? '—'}

@@ -12,7 +12,7 @@ import { SkeletonCard } from './StateViews'
 /** 路由懒加载占位：保持导航可见，只替换内容区（P3-1） */
 function PageFallback() {
   return (
-    <div className="mx-auto max-w-7xl space-y-3 px-4 py-6 sm:px-6 lg:px-8" role="status" aria-live="polite">
+    <div className="page-shell space-y-3" role="status" aria-live="polite">
       <SkeletonCard lines={2} />
       <SkeletonCard lines={4} />
     </div>

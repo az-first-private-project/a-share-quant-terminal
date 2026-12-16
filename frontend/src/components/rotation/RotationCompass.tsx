@@ -19,7 +19,7 @@ export default function RotationCompass() {
   const { overview, crowding, rrg, breadth, sectorRotation, indexItems } = useRotationCompass()
 
   return (
-    <section className="space-y-3">
+    <section className="space-y-4">
       <SectionHeader
         index="05"
         title="市场状态 × 指数估值"

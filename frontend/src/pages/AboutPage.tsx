@@ -25,7 +25,7 @@ export default function AboutPage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="mx-auto max-w-3xl px-4 py-10 sm:px-6"
+      className="page-shell page-shell--reading"
     >
       {/* 刊头 */}
       <PageHeader
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
         <section className="card p-5 sm:p-6">
           <SectionHeader index="03" title="数据与合规" />
-          <div className="space-y-3 text-[12.5px] leading-relaxed text-muted-foreground">
+          <div className="space-y-3 text-[13px] leading-relaxed text-muted-foreground">
             <p>
               数据源：AKShare（公开页面二次封装）、Baostock、腾讯、新浪、东方财富、同花顺、
               巨潮资讯、中证指数、中债。各源版权归原始提供方所有。
@@ -90,7 +90,7 @@ export default function AboutPage() {
               '选股信号、因子评分与回测结果均不构成投资建议，回测 ≠ 实盘',
               '不实现任何绕过反爬、验证码识别或代理池轮换，请遵守目标站点条款',
             ].map((text) => (
-              <li key={text} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+              <li key={text} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-muted-foreground">
                 <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-brass/70" />
                 {text}
               </li>

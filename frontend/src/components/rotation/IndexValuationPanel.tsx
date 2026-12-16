@@ -55,7 +55,7 @@ function CrowdingBadge({ level }: { level: string }) {
       ? 'border-chart-1/40 text-chart-1'
       : 'border-border/70 text-muted-foreground'
   return (
-    <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${tone}`}>
+    <span className={`rounded-full border px-1.5 py-0.5 text-[11px] ${tone}`}>
       {level || '—'}
     </span>
   )
@@ -113,7 +113,7 @@ export default function IndexValuationPanel({
             6 个宽基指数的 PE、PE/PB/股息率历史分位、拥挤度与 20 日涨幅
           </caption>
           <thead>
-            <tr className="border-b border-border/60 text-[10px] text-muted-foreground">
+            <tr className="border-b border-border bg-muted/25 text-[11px] text-muted-foreground">
               <th className="py-2 pr-3 font-medium">指数</th>
               <th className="px-2 py-2 font-medium">PE(TTM)</th>
               <th className="px-2 py-2 font-medium">PE 分位</th>
@@ -128,10 +128,10 @@ export default function IndexValuationPanel({
               const item = byCode.get(index.code)
               const ret = item?.ret20 ?? null
               return (
-                <tr key={index.code} className="border-b border-border/40 last:border-0">
+                <tr key={index.code} className="border-b border-border/50 last:border-0">
                   <td className="py-2.5 pr-3">
                     <p className="text-[12px] font-medium text-foreground">{index.name}</p>
-                    <p className="num text-[10px] text-muted-foreground">{index.code}</p>
+                    <p className="num text-[11px] text-muted-foreground">{index.code}</p>
                   </td>
                   <td className="px-2 py-2.5 num text-[12px] text-foreground">
                     {fmtNumber(item?.pe_median)}

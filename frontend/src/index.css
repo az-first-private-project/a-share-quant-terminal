@@ -25,47 +25,47 @@
 
 /* ==================== 1. 令牌：浅色（日光纸） ==================== */
 @theme {
-  /* 纸面与墨色 */
-  --color-background: #f4f1e9;
-  --color-foreground: #16181c;
-  --color-card: #fcfaf4;
-  --color-card-foreground: #16181c;
+  /* 纸面与墨色：卡片提亮、底纸略深，拉开「纸面—卡片」的对比 */
+  --color-background: #f1eee6;
+  --color-foreground: #15171b;
+  --color-card: #fdfcf9;
+  --color-card-foreground: #15171b;
 
   /* 主色 = 墨。按钮/链接不做彩色，把色彩预算留给涨跌数据 */
-  --color-primary: #1b1d21;
-  --color-primary-foreground: #faf7ef;
+  --color-primary: #191b1f;
+  --color-primary-foreground: #fbf9f3;
 
-  --color-secondary: #eae4d6;
-  --color-secondary-foreground: #16181c;
-  --color-muted: #ede8db;
-  --color-muted-foreground: #6b675c;
-  --color-accent: #e7e0cf;
-  --color-accent-foreground: #16181c;
+  --color-secondary: #e8e2d3;
+  --color-secondary-foreground: #15171b;
+  --color-muted: #ebe6da;
+  --color-muted-foreground: #5f5b50;
+  --color-accent: #e6dfce;
+  --color-accent-foreground: #15171b;
 
   /* 铜——唯一的品牌高光，用于发丝线、序号、激活态、悬停反馈 */
   --color-brass: #a3762f;
-  --color-brass-soft: #e8d9ba;
-  --color-brass-strong: #7a5418;
+  --color-brass-soft: #eadcbe;
+  --color-brass-strong: #75501a;
 
-  --color-destructive: #a81f34;
-  --color-border: #dcd6c6;
-  --color-input: #d3ccba;
+  --color-destructive: #a31c32;
+  --color-border: #e0d9c9;
+  --color-input: #cfc7b4;
   --color-ring: #a3762f;
   --color-glow: rgba(163, 118, 47, 0.16);
 
   /* 状态语义 */
-  --color-success: #0d6d59;
-  --color-warning: #8d5a0e;
-  --color-alert: #ab1f38;
+  --color-success: #0c6b57;
+  --color-warning: #855308;
+  --color-alert: #a81c34;
 
   /* 涨跌（A 股口径：红涨绿跌。浅色主题同样不反转） */
   --color-up: #be2b22;
   --color-up-strong: #8a170f;
   --color-down: #0e7350;
   --color-down-strong: #095239;
-  --color-flat: #7c786c;
+  --color-flat: #74705f;
 
-  --color-grid: #e3ddcd;
+  --color-grid: #e2dccb;
 
   /* 市场温度色带（冷 → 热） */
   --color-temp-0: #3a5ba0;
@@ -105,42 +105,42 @@
 
 /* ==================== 1b. 令牌：深色（深夜图表室） ==================== */
 .dark {
-  --color-background: #0f1110;
-  --color-foreground: #f1eee4;
-  --color-card: #171a18;
-  --color-card-foreground: #f1eee4;
+  --color-background: #0b0d0c;
+  --color-foreground: #f3f0e7;
+  --color-card: #141715;
+  --color-card-foreground: #f3f0e7;
 
-  --color-primary: #f1eee4;
-  --color-primary-foreground: #141614;
+  --color-primary: #f3f0e7;
+  --color-primary-foreground: #101210;
 
-  --color-secondary: #1f2320;
-  --color-secondary-foreground: #f1eee4;
-  --color-muted: #1d211e;
-  --color-muted-foreground: #9c998c;
-  --color-accent: #232821;
-  --color-accent-foreground: #f1eee4;
+  --color-secondary: #1e221f;
+  --color-secondary-foreground: #f3f0e7;
+  --color-muted: #1c201d;
+  --color-muted-foreground: #a3a094;
+  --color-accent: #242924;
+  --color-accent-foreground: #f3f0e7;
 
-  --color-brass: #d3a55f;
-  --color-brass-soft: #3a2f1c;
-  --color-brass-strong: #ecc98d;
+  --color-brass: #d8ac68;
+  --color-brass-soft: #3b301d;
+  --color-brass-strong: #edd09a;
 
   --color-destructive: #ff6b82;
-  --color-border: #2a2f2b;
-  --color-input: #333a33;
-  --color-ring: #d3a55f;
-  --color-glow: rgba(211, 165, 95, 0.18);
+  --color-border: #272c28;
+  --color-input: #343b35;
+  --color-ring: #d8ac68;
+  --color-glow: rgba(216, 172, 104, 0.18);
 
   --color-success: #5ed0b8;
   --color-warning: #e7b45c;
   --color-alert: #ff6e86;
 
-  --color-up: #f0655a;
+  --color-up: #f26459;
   --color-up-strong: #ff9c92;
-  --color-down: #46c58d;
+  --color-down: #45c58c;
   --color-down-strong: #82dfb4;
-  --color-flat: #938f84;
+  --color-flat: #96928a;
 
-  --color-grid: #242925;
+  --color-grid: #222724;
 
   --color-temp-0: #7ba0d8;
   --color-temp-1: #6fc4cb;
@@ -163,33 +163,39 @@
 
 /* ==================== 1c. 非颜色令牌（随主题切换） ==================== */
 :root {
-  --radius-card: 14px;
+  --radius-card: 16px;
+  --radius-control: 10px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --surface-card: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-card) 100%, transparent) 0%,
-    color-mix(in srgb, var(--color-card) 92%, var(--color-background)) 100%
+    color-mix(in srgb, #fff 46%, var(--color-card)) 0%,
+    var(--color-card) 42%,
+    color-mix(in srgb, var(--color-card) 95%, var(--color-background)) 100%
   );
-  --hairline: color-mix(in srgb, var(--color-border) 78%, transparent);
-  --shadow-1: 0 1px 1px rgba(22, 24, 28, 0.03), 0 2px 6px -4px rgba(22, 24, 28, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  --shadow-2: 0 2px 4px rgba(22, 24, 28, 0.04), 0 22px 46px -30px rgba(22, 24, 28, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --shadow-3: 0 40px 80px -48px rgba(22, 24, 28, 0.55);
+  --hairline: color-mix(in srgb, var(--color-border) 82%, transparent);
+  --shadow-1: 0 1px 2px rgba(22, 24, 28, 0.04), 0 8px 20px -16px rgba(22, 24, 28, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-2: 0 2px 4px rgba(22, 24, 28, 0.05), 0 18px 38px -22px rgba(22, 24, 28, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  --shadow-3: 0 40px 90px -48px rgba(22, 24, 28, 0.5);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-ring) 26%, transparent);
 }
 
 .dark {
   --surface-card: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-card) 100%, transparent) 0%,
+    color-mix(in srgb, #fff 3%, var(--color-card)) 0%,
+    var(--color-card) 38%,
     color-mix(in srgb, var(--color-card) 86%, #000) 100%
   );
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  --shadow-2: 0 10px 24px -14px rgba(0, 0, 0, 0.8), 0 34px 60px -40px rgba(0, 0, 0, 0.9),
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 20px -16px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-2: 0 10px 26px -16px rgba(0, 0, 0, 0.85), 0 32px 60px -40px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --shadow-3: 0 50px 90px -50px rgba(0, 0, 0, 0.95);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-ring) 30%, transparent);
 }
 
 /* ==================== 2. 基础层 ==================== */
@@ -290,13 +296,13 @@ p {
   background:
     radial-gradient(
       1180px 520px at 50% 0%,
-      color-mix(in srgb, var(--color-brass) 12%, transparent),
-      transparent 62%
+      color-mix(in srgb, var(--color-brass) 9%, transparent),
+      transparent 60%
     ),
     radial-gradient(
       820px 500px at 2% 8%,
-      color-mix(in srgb, var(--color-chart-1) 8%, transparent),
-      transparent 70%
+      color-mix(in srgb, var(--color-chart-1) 6%, transparent),
+      transparent 68%
     );
 }
 
@@ -304,13 +310,13 @@ p {
   background:
     radial-gradient(
       1220px 540px at 50% 2%,
-      color-mix(in srgb, var(--color-brass) 20%, transparent),
-      transparent 62%
+      color-mix(in srgb, var(--color-brass) 14%, transparent),
+      transparent 60%
     ),
     radial-gradient(
       860px 520px at 2% 6%,
-      color-mix(in srgb, var(--color-chart-1) 15%, transparent),
-      transparent 70%
+      color-mix(in srgb, var(--color-chart-1) 11%, transparent),
+      transparent 68%
     );
 }
 
@@ -320,7 +326,7 @@ p {
   width: 48vmax;
   height: 48vmax;
   border-radius: 50%;
-  opacity: 0.4;
+  opacity: 0.3;
   will-change: transform;
 }
 
@@ -347,7 +353,7 @@ p {
 }
 
 .dark .ambient-drift {
-  opacity: 0.62;
+  opacity: 0.48;
 }
 
 @keyframes ambient-drift-a {
@@ -395,13 +401,13 @@ p {
 .ambient-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.012;
+  opacity: 0.007;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 160px 160px;
 }
 
 .dark .ambient-grain {
-  opacity: 0.04;
+  opacity: 0.026;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -421,12 +427,38 @@ p {
 }
 
 /* 小号全大写标签：英文 + 数字，用于分区编号与元信息 */
+/* ==================== 页面容器 ====================
+ * 全站统一的内容宽度与响应式留白，避免各页面各自为政。
+ */
+.page-shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding: 2rem;
+  }
+}
+
+.page-shell--reading {
+  max-width: 48rem;
+}
+
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
@@ -444,6 +476,27 @@ p {
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--color-muted-foreground);
+}
+
+/* 字号阶梯：11 / 12 / 13 / 14 四档，全站最小字号 11px */
+.t-caption {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+}
+
+.t-meta {
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.t-body {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.t-lead {
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
 /* 页面主标题：大字 + 负字距，右侧可挂一枚铜色句点 */
@@ -587,21 +640,37 @@ p {
 
 /* 内嵌分区（卡片内的次级块）：无阴影，只留发丝线 */
 .inset {
-  background: color-mix(in srgb, var(--color-muted) 42%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-muted) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: 12px;
+}
+
+/* 面板（大区块容器）：与 .card 同一视觉语言，内距标准 */
+.panel {
+  position: relative;
+  background: var(--surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 1.25rem;
+  }
 }
 
 /* ==================== 6. 表单 / 按钮 / 徽标 ==================== */
 .field {
   width: 100%;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-input);
-  background: color-mix(in srgb, var(--color-card) 80%, transparent);
+  background: color-mix(in srgb, var(--color-card) 82%, transparent);
   color: var(--color-foreground);
   font-size: 0.8125rem;
   line-height: 1.4;
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   transition:
     border-color 0.2s var(--ease-out-quart),
     box-shadow 0.2s var(--ease-out-quart),
@@ -615,7 +684,7 @@ p {
 .field:focus {
   outline: none;
   border-color: var(--color-ring);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ring) 20%, transparent);
+  box-shadow: var(--focus-ring);
   background: var(--color-card);
 }
 
@@ -623,6 +692,45 @@ p {
   padding: 0.35rem 0.55rem;
   font-size: 0.75rem;
   border-radius: 8px;
+}
+
+/* 日期 / Run 等选择器的统一外壳：图标 + 标签 + 原生 select */
+.select-pill {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-card) 78%, transparent);
+  padding: 0 0.65rem;
+  transition:
+    border-color 0.2s var(--ease-out-quart),
+    box-shadow 0.2s var(--ease-out-quart),
+    background-color 0.2s var(--ease-out-quart);
+}
+
+.select-pill:hover {
+  border-color: color-mix(in srgb, var(--color-brass) 42%, var(--color-border));
+}
+
+.select-pill:focus-within {
+  border-color: var(--color-ring);
+  box-shadow: var(--focus-ring);
+  background: var(--color-card);
+}
+
+.select-pill select {
+  min-width: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  outline: none;
+  padding: 0.42rem 0.1rem;
 }
 
 /* 原生下拉弹层：深色主题下，背景透明的 select 会拿到系统「白底」弹层，
@@ -655,14 +763,15 @@ select optgroup {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: 10px;
+  min-height: 2.25rem;
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-card) 75%, transparent);
+  background: color-mix(in srgb, var(--color-card) 82%, transparent);
   color: var(--color-foreground);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1;
-  padding: 0.55rem 0.8rem;
+  padding: 0.5rem 0.85rem;
   white-space: nowrap;
   transition:
     transform 0.25s var(--ease-out-expo),
@@ -717,7 +826,8 @@ select optgroup {
 }
 
 .btn-sm {
-  padding: 0.3rem 0.55rem;
+  min-height: 1.875rem;
+  padding: 0.3rem 0.6rem;
   font-size: 0.75rem;
   border-radius: 8px;
 }
@@ -732,6 +842,129 @@ select optgroup {
   background: color-mix(in srgb, var(--color-muted) 70%, transparent);
   color: var(--color-foreground);
   border-color: transparent;
+}
+
+/* ---------- 分段控件：替代散落的手写方框按钮组 ---------- */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-muted) 72%, transparent);
+}
+
+.seg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border-radius: 8px;
+  padding: 0.34rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--color-muted-foreground);
+  transition:
+    color 0.2s var(--ease-out-quart),
+    background-color 0.2s var(--ease-out-quart),
+    box-shadow 0.2s var(--ease-out-quart);
+}
+
+.seg-item:hover {
+  color: var(--color-foreground);
+}
+
+.seg-item[data-active="true"] {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow:
+    0 1px 2px rgba(22, 24, 28, 0.08),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-border) 82%, transparent);
+}
+
+.dark .seg-item[data-active="true"] {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-border) 92%, transparent);
+}
+
+/* ---------- 标签页：底部铜色指示线 ---------- */
+.tabbar {
+  display: flex;
+  gap: 0.15rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--hairline);
+  scrollbar-width: none;
+}
+
+.tabbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-item {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out-quart);
+}
+
+.tab-item:hover {
+  color: var(--color-foreground);
+}
+
+.tab-item[data-active="true"] {
+  color: var(--color-foreground);
+}
+
+/* ---------- 徽标：状态 / 标签统一胶囊 ----------
+ * 放在 components 层，允许 Tailwind 的颜色工具类（如 statusTone）覆盖默认配色。
+ */
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-muted) 55%, transparent);
+    padding: 0.14rem 0.52rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-muted-foreground);
+    white-space: nowrap;
+  }
+
+  .badge-brass {
+    border-color: color-mix(in srgb, var(--color-brass) 42%, transparent);
+    background: color-mix(in srgb, var(--color-brass) 10%, transparent);
+    color: var(--color-brass-strong);
+  }
+
+  .badge-up {
+    border-color: color-mix(in srgb, var(--color-up) 35%, transparent);
+    background: color-mix(in srgb, var(--color-up) 9%, transparent);
+    color: var(--color-up-strong);
+  }
+
+  .badge-down {
+    border-color: color-mix(in srgb, var(--color-down) 35%, transparent);
+    background: color-mix(in srgb, var(--color-down) 9%, transparent);
+    color: var(--color-down-strong);
+  }
+
+  .badge-warning {
+    border-color: color-mix(in srgb, var(--color-warning) 40%, transparent);
+    background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+    color: var(--color-warning);
+  }
 }
 
 /* 铜色小方块序号：榜单前三名 */
@@ -978,7 +1211,7 @@ input[type="range"]::-moz-range-thumb {
 
 .recharts-cartesian-axis-tick text {
   fill: var(--color-muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
   font-family: var(--font-mono);
 }
 
@@ -1125,9 +1358,9 @@ input[type="range"]::-moz-range-thumb {
 
 .intro-eyebrow {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.36em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(211, 165, 95, 0.8);
 }
@@ -1188,10 +1421,10 @@ input[type="range"]::-moz-range-thumb {
   width: min(360px, 64vw);
   margin-top: 12px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.26em;
-  color: rgba(240, 236, 228, 0.4);
+  letter-spacing: 0.2em;
+  color: rgba(240, 236, 228, 0.46);
 }
 
 .intro-meta .num {
@@ -1206,9 +1439,9 @@ input[type="range"]::-moz-range-thumb {
   z-index: 2;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.3em;
-  color: rgba(240, 236, 228, 0.28);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(240, 236, 228, 0.34);
   white-space: nowrap;
 }
 

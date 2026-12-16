@@ -185,7 +185,7 @@ export default function ScoreRanking({ sectors, stats, tradeDate, onSelect }: Pr
 
                 {/* 板块名 + 涨跌 */}
                 <div className="min-w-0">
-                  <p className="truncate text-[12.5px] font-medium">{sector.sector_name}</p>
+                  <p className="truncate text-[13px] font-medium">{sector.sector_name}</p>
                   <p className={`num text-[12px] ${pctColor(sector.pct_chg)}`}>
                     {fmtPct(sector.pct_chg)}
                   </p>
@@ -233,11 +233,11 @@ export default function ScoreRanking({ sectors, stats, tradeDate, onSelect }: Pr
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={top} layout="vertical" margin={{ left: 4, right: 16, top: 4, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" horizontal={false} />
-                <XAxis type="number" domain={[0, 10]} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+                <XAxis type="number" domain={[0, 10]} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
                 <YAxis
                   type="category"
                   dataKey="sector_name"
-                  tick={{ fontSize: 10 }}
+                  tick={{ fontSize: 11 }}
                   tickLine={false}
                   axisLine={false}
                   width={68}

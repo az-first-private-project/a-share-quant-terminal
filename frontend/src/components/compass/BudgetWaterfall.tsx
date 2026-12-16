@@ -23,12 +23,12 @@ export default function BudgetWaterfall({ budget }: { budget: CompassBudget }) {
 
   return (
     <div className="mt-6">
-      <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
         <span>档位上限 <b className="font-mono text-foreground">{ceiling}%</b></span>
         <span>执行预算 <b className="font-mono text-foreground">{budget.exec_cap}%</b></span>
       </div>
-      <div className="relative mt-2 h-2.5 bg-muted" aria-label={`档位上限 ${ceiling}%，执行预算 ${budget.exec_cap}%`}>
-        <div className="h-full bg-brass/80" style={{ width: `${percent}%` }} />
+      <div className="relative mt-2 h-2 rounded-full bg-muted" aria-label={`档位上限 ${ceiling}%，执行预算 ${budget.exec_cap}%`}>
+        <div className="h-full rounded-full bg-brass/80" style={{ width: `${percent}%` }} />
         <div className="absolute -top-1 h-4 w-px bg-foreground" style={{ left: `${percent}%` }} />
       </div>
 
@@ -44,11 +44,11 @@ export default function BudgetWaterfall({ budget }: { budget: CompassBudget }) {
           return (
             <div
               key={step.key}
-              className="grid grid-cols-[92px_1fr_52px] items-center gap-3 border-b border-dashed border-border/60 py-2"
+              className="grid grid-cols-[92px_1fr_56px] items-center gap-3 border-b border-dashed border-border/60 py-2"
             >
               <span className="text-[11px] text-muted-foreground">{step.key}</span>
-              <div className="h-1 bg-muted">
-                <div className={cn('h-full', barTone(step))} style={{ width: `${width}%` }} />
+              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className={cn('h-full rounded-full', barTone(step))} style={{ width: `${width}%` }} />
               </div>
               <span
                 className={cn(
@@ -58,7 +58,7 @@ export default function BudgetWaterfall({ budget }: { budget: CompassBudget }) {
               >
                 {value}
               </span>
-              <p className="col-span-3 pl-[104px] text-[10px] leading-5 text-muted-foreground">
+              <p className="col-span-3 pl-[104px] text-[11px] leading-5 text-muted-foreground">
                 {step.note}
               </p>
             </div>

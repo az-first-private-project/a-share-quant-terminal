@@ -73,7 +73,7 @@ function RatioScale({
           style={{ left: `${pos(current)}%` }}
         />
       </div>
-      <div className="relative mt-1 h-4 text-[10px] text-muted-foreground">
+      <div className="relative mt-1 h-4 text-[11px] text-muted-foreground">
         <span className="absolute -translate-x-1/2" style={{ left: `${pos(low)}%` }}>
           下界 {low.toFixed(4)}
         </span>
@@ -101,15 +101,15 @@ function StateRule({
 }) {
   return (
     <div
-      className={`rounded-lg border p-2.5 ${
-        active ? 'border-brass/60 bg-brass/[0.06]' : 'border-border/60 bg-muted/15'
+      className={`rounded-xl border p-3 transition-colors ${
+        active ? 'border-brass/60 bg-brass/[0.06]' : 'border-border/70 bg-muted/20'
       }`}
     >
       <p className={`text-[12px] font-medium ${active ? 'text-brass-strong dark:text-brass' : 'text-foreground'}`}>
         {title}
       </p>
-      <p className="mt-1 text-[10px] text-muted-foreground">{condition}</p>
-      <p className="mt-1 num text-[12px] text-foreground">{target}</p>
+      <p className="mt-1 text-[11px] leading-4 text-muted-foreground">{condition}</p>
+      <p className="mt-1.5 num text-[12px] text-foreground">{target}</p>
     </div>
   )
 }
@@ -316,7 +316,7 @@ export default function IndexComparePage() {
 
   if (query.isLoading && !data) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-6 space-y-6 sm:px-6 lg:px-8" aria-busy="true">
+      <div className="page-shell space-y-6" aria-busy="true">
         <div className="space-y-2">
           <SkeletonLine className="h-3 w-40" />
           <SkeletonLine className="h-8 w-56" />
@@ -331,7 +331,7 @@ export default function IndexComparePage() {
   if (!data) {
     const notReady = query.error instanceof ApiError && query.error.code === 'DATA_NOT_READY'
     return (
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="page-shell">
         <ErrorState
           title={notReady ? '风格指数尚未就绪' : '指数对比加载失败'}
           error={query.error}
@@ -365,7 +365,7 @@ export default function IndexComparePage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="mx-auto max-w-7xl px-4 py-6 space-y-6 sm:px-6 lg:px-8"
+      className="page-shell space-y-6"
     >
       <PageHeader
         eyebrow="Style Rotation · Growth vs Dividend"
@@ -409,7 +409,7 @@ export default function IndexComparePage() {
                 <span className="eyebrow">Ratio Readout</span>
                 <div className="mt-1.5 flex items-baseline gap-3">
                   <span className="readout text-[42px] leading-none text-foreground">{R.toFixed(4)}</span>
-                  <span className={`rounded-full border border-border/70 px-2.5 py-1 text-[12px] font-medium ${zoneTone(zone)}`}>
+                  <span className={`badge px-2.5 py-1 text-[12px] ${zoneTone(zone)}`}>
                     {zone}
                   </span>
                 </div>
@@ -433,19 +433,19 @@ export default function IndexComparePage() {
 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="inset px-2.5 py-2">
-                <p className="text-[10px] text-muted-foreground">历史分位</p>
+                <p className="text-[11px] text-muted-foreground">历史分位</p>
                 <p className="num mt-1 text-[15px] font-semibold text-foreground">{percentile.toFixed(1)}%</p>
               </div>
               <div className="inset px-2.5 py-2">
-                <p className="text-[10px] text-muted-foreground">下界</p>
+                <p className="text-[11px] text-muted-foreground">下界</p>
                 <p className="num mt-1 text-[15px] font-semibold text-foreground">{thresholds.low.toFixed(4)}</p>
               </div>
               <div className="inset px-2.5 py-2">
-                <p className="text-[10px] text-muted-foreground">上界</p>
+                <p className="text-[11px] text-muted-foreground">上界</p>
                 <p className="num mt-1 text-[15px] font-semibold text-foreground">{thresholds.high.toFixed(4)}</p>
               </div>
               <div className="inset px-2.5 py-2">
-                <p className="text-[10px] text-muted-foreground">阈值口径</p>
+                <p className="text-[11px] text-muted-foreground">阈值口径</p>
                 <p className="mt-1 text-[13px] font-medium text-foreground">{thresholds.method}</p>
               </div>
             </div>
@@ -463,14 +463,14 @@ export default function IndexComparePage() {
           <SectionHeader index="02" title="持仓建议" hint="目标仓位、分批纪律与触发条件" />
           <div className="card p-4 sm:p-5">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-border/60 bg-muted/20 p-3">
+              <div className="inset p-3">
                 <p className="text-[12px] text-muted-foreground">{CYB50_LABEL} 目标</p>
                 <p className="readout mt-1 text-[30px] leading-none text-foreground">{pct(allocation.cyb50_target)}</p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border/60">
                   <div className="h-full rounded-full bg-brass" style={{ width: `${allocation.cyb50_target * 100}%` }} />
                 </div>
               </div>
-              <div className="rounded-lg border border-border/60 bg-muted/20 p-3">
+              <div className="inset p-3">
                 <p className="text-[12px] text-muted-foreground">{HL50_LABEL} 目标</p>
                 <p className="readout mt-1 text-[30px] leading-none text-foreground">{pct(allocation.hl50_target)}</p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border/60">
@@ -479,7 +479,7 @@ export default function IndexComparePage() {
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
               <StateRule
                 active={zone === '低估区'}
                 title="低估区"
@@ -501,20 +501,20 @@ export default function IndexComparePage() {
             </div>
 
             <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-              <span className="rounded-full border border-border/70 bg-muted/30 px-2 py-0.5 text-foreground">
+              <span className="badge text-foreground">
                 分 {allocation.batches} 批
               </span>
-              <span className="rounded-full border border-border/70 bg-muted/30 px-2 py-0.5 text-foreground">
+              <span className="badge text-foreground">
                 单批 ≤ {allocation.step_pct}%
               </span>
-              <span className="rounded-full border border-border/70 bg-muted/30 px-2 py-0.5 text-muted-foreground">
+              <span className="badge">
                 不一次性梭哈
               </span>
             </div>
 
             <p className="mt-3 text-[12px] leading-relaxed text-foreground">{allocation.action}</p>
             <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">{allocation.note}</p>
-            <p className="mt-2 rounded-lg border border-border/60 bg-muted/20 px-2.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="inset mt-2 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
               <span className="text-foreground">改变建议的条件：</span>
               {allocation.rebalance_trigger}
             </p>
@@ -535,7 +535,7 @@ export default function IndexComparePage() {
           <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{chart.readout}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {chart.annotations.map((item) => (
-              <span key={item} className="rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[11px] text-muted-foreground">
+              <span key={item} className="badge">
                 {item}
               </span>
             ))}

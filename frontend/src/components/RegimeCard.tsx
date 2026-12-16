@@ -33,7 +33,7 @@ function ConfidenceRing({ score, color }: { score: number; color: string }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="readout text-[24px] leading-none text-foreground">{score}</span>
-        <span className="mt-0.5 text-[10px] text-muted-foreground">把握度</span>
+        <span className="mt-0.5 text-[11px] text-muted-foreground">把握度</span>
       </div>
     </div>
   )
@@ -68,7 +68,7 @@ export default function RegimeCard({
         <div className="flex items-center gap-2">
           <span className="num text-[11px] text-muted-foreground">{meta.trade_date}</span>
           {meta.is_historical && (
-            <span className="rounded-full border border-border/70 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+            <span className="rounded-full border border-border/70 px-1.5 py-0.5 text-[11px] text-muted-foreground">
               历史回看
             </span>
           )}

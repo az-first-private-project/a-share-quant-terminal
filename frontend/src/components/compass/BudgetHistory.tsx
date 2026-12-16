@@ -7,7 +7,7 @@ import { formatCap } from '../../lib/compass'
 export default function BudgetHistory({ history }: { history: CompassBudgetHistoryPoint[] }) {
   if (!history || history.length < 2) {
     return (
-      <div className="mt-6 border border-dashed border-border px-4 py-4 text-[10px] leading-5 text-muted-foreground">
+      <div className="mt-6 rounded-xl border border-dashed border-border px-4 py-3.5 text-[11px] leading-5 text-muted-foreground">
         最近 30 个交易日的预算历史会在新规则运行后逐步积累。
       </div>
     )
@@ -20,7 +20,7 @@ export default function BudgetHistory({ history }: { history: CompassBudgetHisto
 
   return (
     <div className="mt-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
         <span>最近 {history.length} 个交易日执行预算</span>
         <span>
           最低 {min}% · 最高 {max}% · 最新{' '}
@@ -43,7 +43,7 @@ export default function BudgetHistory({ history }: { history: CompassBudgetHisto
               contentStyle={{
                 background: 'var(--color-card)',
                 border: '1px solid var(--color-border)',
-                fontSize: 11,
+                fontSize: 12,
               }}
               labelStyle={{ color: 'var(--color-muted-foreground)' }}
             />

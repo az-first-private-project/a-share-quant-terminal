@@ -38,7 +38,7 @@ function crowdingTone(level: string): string {
 
 function ItemRow({ item }: { item: SectorRotationItem }) {
   return (
-    <tr className="border-b border-border/40 last:border-0">
+    <tr className="border-b border-border/50 last:border-0">
       <td className="py-2 pr-3">
         <Link
           to={`/compass?tab=crowding&sector=${encodeURIComponent(item.code)}`}
@@ -47,7 +47,7 @@ function ItemRow({ item }: { item: SectorRotationItem }) {
         >
           {item.name}
         </Link>
-        <p className="num text-[10px] text-muted-foreground">{item.code}</p>
+        <p className="num text-[11px] text-muted-foreground">{item.code}</p>
       </td>
       <td className="px-2 py-2 num text-[11px] text-muted-foreground">{fmtPct(item.ret_5d)}</td>
       <td className="px-2 py-2 num text-[11px] text-foreground">{fmtPct(item.ret_20d)}</td>
@@ -57,7 +57,7 @@ function ItemRow({ item }: { item: SectorRotationItem }) {
         {fmtPct(item.excess_20d)}
       </td>
       <td className="px-2 py-2">
-        <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${PHASE_STYLES[item.phase]}`}>
+        <span className={`rounded-full border px-1.5 py-0.5 text-[11px] ${PHASE_STYLES[item.phase]}`}>
           {item.phase}
         </span>
       </td>
@@ -65,7 +65,7 @@ function ItemRow({ item }: { item: SectorRotationItem }) {
         {item.pe_percentile === null ? '—' : item.pe_percentile}
       </td>
       <td className="py-2 pl-2">
-        <span className={`rounded-full border px-1.5 py-0.5 text-[10px] ${crowdingTone(item.crowding_level)}`}>
+        <span className={`rounded-full border px-1.5 py-0.5 text-[11px] ${crowdingTone(item.crowding_level)}`}>
           {item.crowding_level}
         </span>
       </td>
@@ -120,23 +120,23 @@ export default function SectorRotationPanel({
           <p className="num text-[11px] text-muted-foreground">
             {rotation.as_of} · {rotation.window} 日
           </p>
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground">
             基准 {rotation.meta.benchmark_name} · {rotation.meta.item_count} 个行业
           </p>
         </div>
       </div>
 
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className={`rounded-full border px-2 py-0.5 text-[10px] ${paceTone(rotation.pace)}`}>
+        <span className={`rounded-full border px-2 py-0.5 text-[11px] ${paceTone(rotation.pace)}`}>
           {rotation.pace}
         </span>
-        <span className="rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[10px] text-muted-foreground">
+        <span className="rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[11px] text-muted-foreground">
           σ {rotation.dispersion === null ? '—' : `${rotation.dispersion.toFixed(1)}pp`}
         </span>
         {(Object.keys(rotation.phase_counts) as SectorPhase[]).map((phase) => (
           <span
             key={phase}
-            className="rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[10px] text-muted-foreground"
+            className="rounded-full border border-border/70 bg-muted/25 px-2 py-0.5 text-[11px] text-muted-foreground"
           >
             {phase} <span className="num text-foreground">{rotation.phase_counts[phase]}</span>
           </span>
@@ -152,7 +152,7 @@ export default function SectorRotationPanel({
         <table className="w-full min-w-[720px] border-collapse text-left">
           <caption className="sr-only">板块四相位、5/20 日收益、超额、PE 分位与拥挤度</caption>
           <thead>
-            <tr className="border-b border-border/60 text-[10px] text-muted-foreground">
+            <tr className="border-b border-border bg-muted/25 text-[11px] text-muted-foreground">
               <th className="py-2 pr-3 font-medium">板块</th>
               <th className="px-2 py-2 font-medium">5 日</th>
               <th className="px-2 py-2 font-medium">20 日</th>
@@ -164,7 +164,7 @@ export default function SectorRotationPanel({
           </thead>
           <tbody>
             <tr className="bg-muted/20">
-              <td colSpan={7} className="px-2 py-1.5 text-[10px] font-medium text-foreground">
+              <td colSpan={7} className="px-2 py-1.5 text-[11px] font-medium text-foreground">
                 领先 6 · 20 日超额最高
               </td>
             </tr>
@@ -172,7 +172,7 @@ export default function SectorRotationPanel({
               <ItemRow key={item.code} item={item} />
             ))}
             <tr className="bg-muted/20">
-              <td colSpan={7} className="px-2 py-1.5 text-[10px] font-medium text-foreground">
+              <td colSpan={7} className="px-2 py-1.5 text-[11px] font-medium text-foreground">
                 落后 6 · 20 日超额最低
               </td>
             </tr>
@@ -184,12 +184,12 @@ export default function SectorRotationPanel({
       </div>
 
       {rotation.missing.length > 0 && (
-        <p className="mt-2 text-[10px] leading-relaxed text-warning">
+        <p className="mt-2 text-[11px] leading-relaxed text-warning">
           未纳入：{rotation.missing.map((item) => `${item.name}（${item.reason}）`).join('；')}
         </p>
       )}
 
-      <details className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+      <details className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer hover:text-foreground">板块相位口径</summary>
         <div className="mt-1 space-y-1">
           {rotation.caveats.map((item) => (

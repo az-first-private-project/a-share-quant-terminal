@@ -94,12 +94,12 @@ export default function AlgoCard({ algo, signalCount, isActive, onSelect }: Prop
           <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground/70">
             {algo.algo_code}
             {observation && (
-              <span className="ml-2 rounded-full border border-warning/40 bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium tracking-normal text-warning">
+              <span className="ml-2 rounded-full border border-warning/40 bg-warning/10 px-1.5 py-0.5 text-[11px] font-medium tracking-normal text-warning">
                 观察
               </span>
             )}
           </p>
-          <h3 className="mt-1 truncate text-[13.5px] font-semibold" title={algo.algo_name}>
+          <h3 className="mt-1 truncate text-[14px] font-semibold" title={algo.algo_name}>
             {algo.algo_name}
           </h3>
         </div>

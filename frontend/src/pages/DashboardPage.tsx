@@ -300,7 +300,7 @@ export default function DashboardPage() {
   if (dashboard.isLoading && !data) {
     return (
       <div
-        className="mx-auto max-w-7xl px-4 py-6 space-y-6 sm:px-6 lg:px-8"
+        className="page-shell space-y-6"
         aria-busy="true"
         style={{ visibility: showLoadingSkeleton ? 'visible' : 'hidden' }}
       >
@@ -321,7 +321,7 @@ export default function DashboardPage() {
 
   if (dashboard.isError && !data) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="page-shell">
         <ErrorState title="盘后分析数据加载失败" error={dashboard.error} onRetry={() => dashboard.refetch()} />
       </div>
     )
@@ -329,7 +329,7 @@ export default function DashboardPage() {
 
   if (!data) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="page-shell">
         <EmptyState title="暂无盘后分析数据" description="请到「任务监控」查看采集任务状态。" />
       </div>
     )
@@ -367,7 +367,7 @@ export default function DashboardPage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="mx-auto max-w-7xl px-4 py-6 space-y-7 sm:px-6 lg:px-8"
+      className="page-shell space-y-6"
     >
       {/* ========== 刊头 + 日期选择 ========== */}
       <PageHeader
@@ -385,12 +385,12 @@ export default function DashboardPage() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
           {/* 日期选择器：可回看历史交易日 */}
-          <label className="flex items-center gap-2 rounded-lg border border-border/70 bg-card/50 px-2.5 py-1.5 transition-colors hover:border-brass/40">
+          <label className="select-pill">
             <span className="eyebrow">Date</span>
             <select
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="max-w-[11rem] cursor-pointer bg-transparent text-[12px] font-medium text-foreground focus:outline-none"
+              className="max-w-[11rem]"
             >
               <option value="">最新交易日</option>
               {openDays.map((day) => (

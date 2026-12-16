@@ -195,7 +195,7 @@ export default function StockDetailPage() {
 
   if (stockQuery.isLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="page-shell">
         <LoadingState text="正在加载个股信息…" />
       </div>
     )
@@ -203,7 +203,7 @@ export default function StockDetailPage() {
 
   if (stockQuery.isError || !stock) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-6 space-y-4">
+      <div className="page-shell space-y-4">
         <ErrorState title="个股信息加载失败" error={stockQuery.error} onRetry={() => stockQuery.refetch()} />
         <button onClick={() => navigate(-1)} className="text-[13px] text-brass-strong hover:underline dark:text-brass">
           ← 返回上一页
@@ -241,7 +241,7 @@ export default function StockDetailPage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="max-w-7xl mx-auto px-4 py-6 space-y-6"
+      className="page-shell space-y-6"
     >
       {/* 返回 + 历史日期选择 */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -263,13 +263,12 @@ export default function StockDetailPage() {
           </Link>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 rounded-lg border border-border/70 bg-card/50 px-2.5 py-1.5 transition-colors hover:border-brass/40">
+          <label className="select-pill">
             <CalendarDays className="h-3.5 w-3.5 text-muted-foreground" />
             <span className="eyebrow">Date</span>
             <select
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="cursor-pointer bg-transparent text-[12px] font-medium text-foreground focus:outline-none"
             >
               <option value="">最新交易日</option>
               {openDays.map((day) => (

@@ -29,8 +29,8 @@ const TYPE_OPTIONS = [
 
 function SummaryChip({ label, value, tone }: { label: string; value: number; tone?: string }) {
   return (
-    <span className="border border-border/70 bg-background px-2.5 py-1 text-[10px]">
-      <span className={tone}>{label} {value}</span>
+    <span className={cn('badge font-mono', tone)}>
+      {label} {value}
     </span>
   )
 }
@@ -140,17 +140,17 @@ export default function CrowdingView({
   const indexFreshness = data.freshness.find((item) => item.dataset === 'index_crowding')
 
   return (
-    <section className="py-8">
+    <section className="pt-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/70 pb-5">
         <div>
           <div className="eyebrow">全板块与指数 · 与今日结论无关</div>
-          <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em]">板块与指数拥挤度</h2>
+          <h2 className="mt-2 text-[26px] font-semibold tracking-[-0.02em] sm:text-[28px]">板块与指数拥挤度</h2>
           <p className="mt-2 max-w-2xl text-[12px] leading-6 text-muted-foreground">
             仅展示当前交易日的估值位置与交易热度，覆盖目标池全部已采集板块与主流宽基/策略指数；
             当日快照未就绪时返回空，不回退往期数据。拥挤分只看交易热度，估值位置单独展示。
           </p>
         </div>
-        <div className="text-right text-[10px] leading-5 text-muted-foreground">
+        <div className="text-right text-[11px] leading-5 text-muted-foreground">
           <div>数据日期 <b className="font-mono text-foreground">{data.trade_date ?? '—'}</b></div>
           <div>覆盖 {data.count} 个标的</div>
           {freshness && (
@@ -162,13 +162,13 @@ export default function CrowdingView({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <SummaryChip label="过热" value={summary.hot} tone="text-up" />
         <SummaryChip label="偏热" value={summary.warm} tone="text-warning" />
         <SummaryChip label="正常" value={summary.normal} />
         <SummaryChip label="偏冷" value={summary.cold} tone="text-muted-foreground" />
         <SummaryChip label="样本不足" value={summary.insufficient} tone="text-muted-foreground" />
-        <span className="border border-border/70 px-2.5 py-1 text-[10px] text-muted-foreground">
+        <span className="badge font-mono">
           PE 覆盖 {summary.pe_coverage === null ? '—' : `${(summary.pe_coverage * 100).toFixed(0)}%`}
           {' · '}
           PB 覆盖 {summary.pb_coverage === null ? '—' : `${(summary.pb_coverage * 100).toFixed(0)}%`}
@@ -176,7 +176,7 @@ export default function CrowdingView({
       </div>
 
       {(data.stale || data.quality_warnings.length > 0) && (
-        <div className="mt-3 border-l-2 border-warning bg-warning/5 px-3 py-2 text-[10px] leading-5 text-warning">
+        <div className="mt-4 rounded-xl border border-warning/30 bg-warning/[0.07] px-3.5 py-2.5 text-[11px] leading-5 text-warning">
           {data.stale && <div>板块/指数估值数据落后最新交易日，请检查 sector_valuation / index_crowding 任务。</div>}
           {data.quality_warnings.map((warning) => (
             <div key={warning}>{warning}</div>
@@ -184,73 +184,71 @@ export default function CrowdingView({
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-y border-border/60 py-3">
-        <label className="flex items-center gap-1.5 border border-border px-2 py-1.5">
-          <span className="text-[9px] text-muted-foreground">搜索</span>
+      <div className="card mt-4 flex flex-wrap items-center gap-2 p-3">
+        <label className="select-pill gap-2">
+          <span className="text-[11px] text-muted-foreground">搜索</span>
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="板块名称 / 代码"
-            className="w-32 bg-transparent text-[11px] outline-none placeholder:text-muted-foreground/60"
+            className="w-32 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/60"
             maxLength={32}
           />
         </label>
-        <div className="flex border border-border">
+        <div className="seg" role="group" aria-label="标的类型">
           {TYPE_OPTIONS.map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => setSectorType(key)}
-              className={cn(
-                'border-r border-border px-2.5 py-1.5 text-[10px] last:border-r-0',
-                sectorType === key
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
+              data-active={sectorType === key}
+              className="seg-item"
             >
               {label}
             </button>
           ))}
         </div>
-        <div className="flex items-center border border-border">
+        <label className="select-pill">
           <select
             value={sortKey}
             onChange={(event) => setSortKey(event.target.value)}
-            className="bg-background px-2 py-1.5 text-[10px] outline-none"
             aria-label="排序字段"
           >
             {SORT_OPTIONS.map(([key, label]) => (
               <option key={key} value={key}>{label}</option>
             ))}
           </select>
-          <button
-            type="button"
-            onClick={() => setOrder(order === 'desc' ? 'asc' : 'desc')}
-            className="border-l border-border px-2.5 py-1.5 text-[10px] text-muted-foreground hover:text-foreground"
-          >
-            {order === 'desc' ? '降序' : '升序'}
-          </button>
-        </div>
-        <label className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+        </label>
+        <button
+          type="button"
+          onClick={() => setOrder(order === 'desc' ? 'asc' : 'desc')}
+          className="btn btn-sm"
+        >
+          {order === 'desc' ? '降序' : '升序'}
+        </button>
+        <label className="flex cursor-pointer items-center gap-2 text-[12px] text-muted-foreground">
           <input
             type="checkbox"
             checked={extreme}
             onChange={(event) => setExtreme(event.target.checked)}
+            className="accent-[var(--color-brass)]"
           />
           只看极端（≥90 或 ≤30）
         </label>
-        <span className="text-[10px] text-muted-foreground">当前 {items.length} 个</span>
+        <span className="ml-auto shrink-0 text-[11px] text-muted-foreground">当前 {items.length} 个</span>
       </div>
 
-      <CrowdingTable
-        items={items}
-        sortKey={sortKey}
-        order={order}
-        onSort={handleSort}
-        onSelect={setSelected}
-        outputCodes={outputCodes}
-        rejectedCodes={rejectedCodes}
-      />
+      <div className="mt-4">
+        <CrowdingTable
+          items={items}
+          sortKey={sortKey}
+          order={order}
+          onSort={handleSort}
+          onSelect={setSelected}
+          outputCodes={outputCodes}
+          rejectedCodes={rejectedCodes}
+        />
+      </div>
 
       <CrowdingDetail
         sectorCode={selected}

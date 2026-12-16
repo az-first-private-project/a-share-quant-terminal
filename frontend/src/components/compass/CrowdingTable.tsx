@@ -34,7 +34,7 @@ function todayTag(
   outputCodes: Set<string>,
   rejectedCodes: Set<string>,
 ): { text: string; tone: string } {
-  if (outputCodes.has(code)) return { text: '输出', tone: 'text-brass' }
+  if (outputCodes.has(code)) return { text: '输出', tone: 'text-brass-strong dark:text-brass' }
   if (rejectedCodes.has(code)) return { text: '未入选', tone: 'text-muted-foreground' }
   return { text: '—', tone: 'text-muted-foreground/60' }
 }
@@ -60,7 +60,7 @@ function SortHeader({
       type="button"
       onClick={() => onSort(value)}
       className={cn(
-        'w-full text-[9px] tracking-[0.08em] hover:text-foreground',
+        'w-full text-[11px] tracking-[0.08em] hover:text-foreground',
         active ? 'text-foreground' : 'text-muted-foreground',
         align === 'right' && 'text-right',
         align === 'center' && 'text-center',
@@ -82,7 +82,7 @@ export default function CrowdingTable({
 }: CrowdingTableProps) {
   if (items.length === 0) {
     return (
-      <p className="border-t border-border/70 py-8 text-center text-[12px] text-muted-foreground">
+      <p className="card px-4 py-8 text-center text-[12px] text-muted-foreground">
         当前筛选下没有标的。
       </p>
     )
@@ -90,7 +90,7 @@ export default function CrowdingTable({
 
   return (
     <div>
-      <div className="space-y-2 md:hidden">
+      <div className="space-y-3 md:hidden">
         {items.map((item) => {
           const tag = item.sector_type === 'index'
             ? { text: '—', tone: 'text-muted-foreground/60' }
@@ -100,17 +100,17 @@ export default function CrowdingTable({
               key={item.sector_code}
               type="button"
               onClick={() => onSelect(item.sector_code)}
-              className="w-full border border-border/70 px-3 py-2.5 text-left transition-colors hover:bg-muted/20"
+              className="card w-full px-3.5 py-3 text-left transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-medium">{item.sector_name}</span>
-                <span className={cn('text-[10px]', tag.tone)}>{tag.text}</span>
+                <span className="min-w-0 truncate text-[13px] font-medium">{item.sector_name}</span>
+                <span className={cn('shrink-0 text-[11px] font-medium', tag.tone)}>{tag.text}</span>
               </div>
-              <div className="mt-1 flex items-center justify-between gap-2 text-[10px]">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
                 <span className={crowdingTone(item.crowding_level)}>
                   拥挤 {item.crowding_score ?? '—'} · {item.crowding_level}
                 </span>
-                <span className="text-muted-foreground">
+                <span className="font-mono text-muted-foreground">
                   PE {num(item.pe_median)} · PB {num(item.pb_median)}
                 </span>
               </div>
@@ -119,57 +119,56 @@ export default function CrowdingTable({
         })}
       </div>
 
-      <div className="hidden overflow-x-auto md:block">
-        <div className="min-w-[1180px]">
-          <div className={cn(GRID, 'border-b border-border/80 px-2 pb-2')}>
-            <span className="text-[9px] tracking-[0.08em] text-muted-foreground">板块 / 指数</span>
-            <span className="text-center text-[9px] tracking-[0.08em] text-muted-foreground">今日</span>
-            <SortHeader label="拥挤分" value="crowding_score" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="情绪" value="sentiment_percentile" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="成交占比" value="amount_share" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="换手" value="turnover_percentile" align="center" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="20日" value="ret20" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="PE 中位" value="pe_median" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="PB 中位" value="pb_median" sortKey={sortKey} order={order} onSort={onSort} />
-            <SortHeader label="股息率" value="dv_median" sortKey={sortKey} order={order} onSort={onSort} />
-            <span className="text-right text-[9px] tracking-[0.08em] text-muted-foreground">亏损</span>
-            <SortHeader label="5日资金" value="main_net_inflow_5d" sortKey={sortKey} order={order} onSort={onSort} />
-            <span className="text-right text-[9px] tracking-[0.08em] text-muted-foreground">ETF / 样本</span>
-          </div>
+      <div className="card hidden overflow-hidden md:block">
+        <div className="overflow-x-auto scrollbar-thin">
+          <div className="min-w-[1180px]">
+            <div className={cn(GRID, 'border-b border-border bg-muted/25 px-3 pb-2.5 pt-3')}>
+              <span className="text-[11px] tracking-[0.06em] text-muted-foreground">板块 / 指数</span>
+              <span className="text-center text-[11px] tracking-[0.06em] text-muted-foreground">今日</span>
+              <SortHeader label="拥挤分" value="crowding_score" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="情绪" value="sentiment_percentile" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="成交占比" value="amount_share" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="换手" value="turnover_percentile" align="center" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="20日" value="ret20" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="PE 中位" value="pe_median" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="PB 中位" value="pb_median" sortKey={sortKey} order={order} onSort={onSort} />
+              <SortHeader label="股息率" value="dv_median" sortKey={sortKey} order={order} onSort={onSort} />
+              <span className="text-right text-[11px] tracking-[0.06em] text-muted-foreground">亏损</span>
+              <SortHeader label="5日资金" value="main_net_inflow_5d" sortKey={sortKey} order={order} onSort={onSort} />
+              <span className="text-right text-[11px] tracking-[0.06em] text-muted-foreground">ETF / 样本</span>
+            </div>
 
-          {items.map((item) => {
-            const tag = item.sector_type === 'index'
-              ? { text: '—', tone: 'text-muted-foreground/60' }
-              : todayTag(item.sector_code, outputCodes, rejectedCodes)
-            return (
-              <button
-                key={item.sector_code}
-                type="button"
-                onClick={() => onSelect(item.sector_code)}
-                className={cn(
-                  GRID,
-                  'w-full border-b border-border/60 px-2 py-2.5 text-left transition-colors hover:bg-muted/20',
-                )}
-              >
-                <span>
-                  <span className="block truncate text-[12px]">
-                    {item.sector_name}
-                    {item.sector_type === 'index' && (
-                      <span className="ml-1.5 border border-border px-1 py-0.5 text-[8px] text-muted-foreground">
-                        指数
-                      </span>
-                    )}
+            {items.map((item) => {
+              const tag = item.sector_type === 'index'
+                ? { text: '—', tone: 'text-muted-foreground/60' }
+                : todayTag(item.sector_code, outputCodes, rejectedCodes)
+              return (
+                <button
+                  key={item.sector_code}
+                  type="button"
+                  onClick={() => onSelect(item.sector_code)}
+                  className={cn(
+                    GRID,
+                    'w-full border-b border-border/50 px-3 py-3 text-left transition-colors last:border-b-0 hover:bg-muted/30',
+                  )}
+                >
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 truncate text-[12px] font-medium">
+                      <span className="truncate">{item.sector_name}</span>
+                      {item.sector_type === 'index' && (
+                        <span className="badge shrink-0">指数</span>
+                      )}
+                    </span>
+                    <span className="mt-0.5 block font-mono text-[11px] text-muted-foreground">
+                      {item.sector_code}
+                    </span>
                   </span>
-                  <span className="mt-0.5 block font-mono text-[9px] text-muted-foreground">
-                    {item.sector_code}
-                  </span>
-                </span>
-                <span className={cn('text-center text-[10px]', tag.tone)}>{tag.text}</span>
+                <span className={cn('text-center text-[11px]', tag.tone)}>{tag.text}</span>
                 <span className="text-right">
                   <span className={cn('block font-mono text-[12px]', crowdingTone(item.crowding_level))}>
                     {item.crowding_score ?? '—'}
                   </span>
-                  <span className={cn('block text-[9px]', crowdingTone(item.crowding_level))}>
+                  <span className={cn('block text-[11px]', crowdingTone(item.crowding_level))}>
                     {item.crowding_level}
                   </span>
                 </span>
@@ -189,25 +188,25 @@ export default function CrowdingTable({
                   )}>
                     {num(item.ret20, 1, '%')}
                   </span>
-                  <span className="block text-[9px] text-muted-foreground">
+                  <span className="block text-[11px] text-muted-foreground">
                     分位 {percentile(item.ret20_percentile)}
                   </span>
                 </span>
                 <span className="text-right">
                   <span className="block font-mono text-[11px]">{num(item.pe_median)}</span>
-                  <span className="block text-[9px] text-muted-foreground">
+                  <span className="block text-[11px] text-muted-foreground">
                     分位 {percentile(item.pe_percentile)}
                   </span>
                 </span>
                 <span className="text-right">
                   <span className="block font-mono text-[11px]">{num(item.pb_median)}</span>
-                  <span className="block text-[9px] text-muted-foreground">
+                  <span className="block text-[11px] text-muted-foreground">
                     分位 {percentile(item.pb_percentile)}
                   </span>
                 </span>
                 <span className="text-right">
                   <span className="block font-mono text-[11px]">{num(item.dv_median, 2, '%')}</span>
-                  <span className="block text-[9px] text-muted-foreground">
+                  <span className="block text-[11px] text-muted-foreground">
                     分位 {percentile(item.dv_percentile)}
                   </span>
                 </span>
@@ -221,14 +220,15 @@ export default function CrowdingTable({
                   {formatYi(item.main_net_inflow_5d)}
                 </span>
                 <span className="text-right">
-                  <span className="block font-mono text-[10px]">{item.etf_code ?? '—'}</span>
-                  <span className="block text-[9px] text-muted-foreground">
+                  <span className="block font-mono text-[11px]">{item.etf_code ?? '—'}</span>
+                  <span className="block text-[11px] text-muted-foreground">
                     样本 {item.valid_pe_count}/{item.member_count}
                   </span>
                 </span>
               </button>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>

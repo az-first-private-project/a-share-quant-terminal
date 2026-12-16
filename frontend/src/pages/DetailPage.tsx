@@ -29,7 +29,7 @@ export default function DetailPage() {
   if (isLoading) {
     return (
       <div
-        className="mx-auto max-w-3xl px-4 py-10 sm:px-6"
+        className="page-shell page-shell--reading"
         aria-busy="true"
         style={{ visibility: showSkeleton ? 'visible' : 'hidden' }}
       >
@@ -52,7 +52,7 @@ export default function DetailPage() {
 
   if (isError || !article) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <div className="page-shell page-shell--reading">
         <ErrorState
           title="文章加载失败"
           error={error}
@@ -84,7 +84,7 @@ export default function DetailPage() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="mx-auto max-w-3xl px-4 py-10 sm:px-6"
+      className="page-shell page-shell--reading"
     >
       {/* 返回 */}
       <Link
@@ -151,7 +151,7 @@ export default function DetailPage() {
           <span aria-hidden="true" className="h-px w-5 bg-border" />
           原文内容
         </h2>
-        <div id="article-content" className="whitespace-pre-wrap text-[13.5px] leading-[1.95] text-foreground/75">
+        <div id="article-content" className="whitespace-pre-wrap text-[14px] leading-[1.95] text-foreground/75">
           {visibleContent || '正文内容不可用'}
         </div>
         {truncated && (

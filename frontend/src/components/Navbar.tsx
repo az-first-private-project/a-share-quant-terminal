@@ -46,7 +46,7 @@ export default function Navbar() {
               <span className="block font-mono text-[15px] font-bold tracking-[0.16em] text-foreground">
                 GFNA
               </span>
-              <span className="mt-1 hidden text-[9px] font-medium tracking-[0.22em] text-muted-foreground sm:block">
+              <span className="mt-1 hidden text-[11px] font-medium tracking-[0.22em] text-muted-foreground sm:block">
                 A-SHARE TERMINAL
               </span>
             </span>

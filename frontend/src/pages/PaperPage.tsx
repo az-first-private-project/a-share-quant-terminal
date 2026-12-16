@@ -176,7 +176,7 @@ function PaperCard({
             <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground/70">
               {card.algo_code}
             </p>
-            <h3 className="mt-1 truncate text-[13.5px] font-semibold" title={card.name}>
+            <h3 className="mt-1 truncate text-[14px] font-semibold" title={card.name}>
               {card.name}
             </h3>
             <p className="mt-0.5 text-[12px] text-muted-foreground">
@@ -661,7 +661,7 @@ export default function PaperPage() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="max-w-6xl mx-auto px-4 py-6 space-y-6"
+      className="page-shell space-y-6"
     >
       <PageHeader
         eyebrow="Paper Portfolio"

@@ -33,7 +33,7 @@ function MaRow({ label, value }: { label: string; value: number | null }) {
   return (
     <div className="mt-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10px] text-muted-foreground">{label}</span>
+        <span className="text-[11px] text-muted-foreground">{label}</span>
         <span className="num text-[11px] text-foreground">{pct(value)}</span>
       </div>
       <div className="mt-1 h-1 overflow-hidden rounded-full bg-border/50">
@@ -89,7 +89,7 @@ export default function BreadthKpis({
         </div>
         <div className="text-right">
           <p className="num text-[11px] text-muted-foreground">{breadth.trade_date}</p>
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground">
             有效样本 {breadth.sample_size} 只
           </p>
         </div>
@@ -97,14 +97,14 @@ export default function BreadthKpis({
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">MA 宽度 · 站上比例</p>
+          <p className="text-[11px] text-muted-foreground">MA 宽度 · 站上比例</p>
           <MaRow label="MA20" value={breadth.above_ma20_ratio} />
           <MaRow label="MA60" value={breadth.above_ma60_ratio} />
           <MaRow label="MA120" value={breadth.above_ma120_ratio} />
         </div>
 
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">4% 突破 / 跌破</p>
+          <p className="text-[11px] text-muted-foreground">4% 突破 / 跌破</p>
           <p className="mt-1.5 flex items-baseline gap-3">
             <span className="num text-[20px] leading-none text-up">{breadth.up4 ?? '—'}</span>
             <span className="text-[11px] text-muted-foreground">突破</span>
@@ -116,11 +116,11 @@ export default function BreadthKpis({
             {' · '}
             10 日比率 <span className={`num ${ratio10Tone}`}>{ratio(breadth.ratio10)}</span>
           </p>
-          <p className="mt-1 text-[10px] text-muted-foreground">比率 &gt; 1 表示突破占优</p>
+          <p className="mt-1 text-[11px] text-muted-foreground">比率 &gt; 1 表示突破占优</p>
         </div>
 
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">T2108</p>
+          <p className="text-[11px] text-muted-foreground">T2108</p>
           <p className="mt-1 flex items-baseline gap-2">
             <span className="readout text-[24px] leading-none text-foreground">
               {breadth.t2108 === null ? '—' : `${breadth.t2108.toFixed(1)}%`}
@@ -136,13 +136,13 @@ export default function BreadthKpis({
               }}
             />
           </div>
-          <p className="mt-1 text-[10px] text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             高于 80 偏热，低于 25 偏冷
           </p>
         </div>
 
         <div className="inset p-3">
-          <p className="text-[10px] text-muted-foreground">ERP / 股债性价比</p>
+          <p className="text-[11px] text-muted-foreground">ERP / 股债性价比</p>
           <p className="mt-1 flex items-baseline gap-2">
             <span className="readout text-[24px] leading-none text-foreground">
               {num(breadth.erp)}%
@@ -154,18 +154,18 @@ export default function BreadthKpis({
             {' · '}
             10Y <span className="num text-foreground">{num(breadth.cn_10y)}%</span>
           </p>
-          <p className="mt-1 text-[10px] text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             分位越高，股票相对债券越便宜
           </p>
         </div>
       </div>
 
       {breadth.quality_warnings.length > 0 && (
-        <p className="mt-2 text-[10px] leading-relaxed text-warning">
+        <p className="mt-2 text-[11px] leading-relaxed text-warning">
           {breadth.quality_warnings.join('；')}
         </p>
       )}
-      <details className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
+      <details className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer hover:text-foreground">宽度口径</summary>
         <div className="mt-1 space-y-1">
           {breadth.caveats.map((item) => (

@@ -158,7 +158,7 @@ function MonthlyHeatmap({ monthly }: { monthly: MonthlyReturn[] }) {
                           <span className="text-muted-foreground/50">—</span>
                         )}
                         {item?.excess != null && (
-                          <span className="absolute right-1 top-0 text-[10px] num opacity-80">
+                          <span className="absolute right-1 top-0 text-[11px] num opacity-80">
                             {signed(item.excess)}
                           </span>
                         )}

@@ -61,12 +61,12 @@ export default function MarketOverview({ tradeDate }: { tradeDate?: string }) {
               {meta.index_used} · {meta.trade_date}
             </span>
             {meta.data_quality === 'partial' && (
-              <span className="rounded-full border border-warning/30 bg-warning/[0.06] px-2 py-0.5 text-[10px] text-warning">
+              <span className="rounded-full border border-warning/30 bg-warning/[0.06] px-2 py-0.5 text-[11px] text-warning">
                 部分数据未更新
               </span>
             )}
             {meta.stale_fields.length > 0 && (
-              <span className="text-[10px] text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground">
                 缺：{meta.stale_fields.join('、')}
               </span>
             )}

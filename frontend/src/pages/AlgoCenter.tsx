@@ -546,7 +546,7 @@ export default function AlgoCenter() {
   // ---- 算法清单加载 / 错误 ----
   if (algoListQuery.isLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="page-shell">
         <LoadingState text="正在加载算法列表…" />
       </div>
     )
@@ -554,7 +554,7 @@ export default function AlgoCenter() {
 
   if (algoListQuery.isError) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="page-shell">
         <ErrorState title="算法列表加载失败" error={algoListQuery.error} onRetry={() => algoListQuery.refetch()} />
       </div>
     )
@@ -565,7 +565,7 @@ export default function AlgoCenter() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="max-w-7xl mx-auto px-4 py-6 space-y-6"
+      className="page-shell space-y-6"
     >
       {/* ========== 刊头 ========== */}
       <PageHeader
@@ -576,13 +576,13 @@ export default function AlgoCenter() {
           selectedCode && (
             <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             {/* 交易日选择：自动 = 该策略所需数据最新就绪的交易日 */}
-            <label className="flex min-w-0 items-center gap-2 rounded-lg border border-border/70 bg-card/50 px-2.5 py-1.5 transition-colors hover:border-brass/40">
+            <label className="select-pill min-w-0">
               <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
               <span className="eyebrow shrink-0">Date</span>
               <select
                 value={selectedDate}
                 onChange={(event) => handleDateChange(event.target.value)}
-                className="min-w-0 max-w-[13rem] cursor-pointer bg-transparent text-[12px] font-medium text-foreground focus:outline-none"
+                className="max-w-[13rem]"
                 title="自动：选择该策略所需数据（指标/资金流/估值）最新齐全的交易日"
               >
                 <option value="">自动（最近数据就绪日）</option>
@@ -595,13 +595,13 @@ export default function AlgoCenter() {
             </label>
 
             {/* 历史 run 切换 */}
-            <label className="flex min-w-0 items-center gap-2 rounded-lg border border-border/70 bg-card/50 px-2.5 py-1.5 transition-colors hover:border-brass/40">
+            <label className="select-pill min-w-0">
               <History className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
               <span className="eyebrow shrink-0">Run</span>
               <select
                 value={historyRunId ?? ''}
                 onChange={(event) => handleHistoryChange(event.target.value)}
-                className="min-w-0 max-w-[14rem] cursor-pointer bg-transparent text-[12px] font-medium text-foreground focus:outline-none"
+                className="max-w-[14rem]"
               >
                 <option value="">当前运行结果</option>
                 {runOptions.map((run) => (

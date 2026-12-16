@@ -49,7 +49,7 @@ export default function AlgoRadarChart({ title = '因子雷达', data, max = 10,
         <RadarChart data={chartData}>
           <PolarGrid stroke="var(--color-border)" />
           <PolarAngleAxis dataKey="dimension" tick={{ fontSize: 11 }} />
-          <PolarRadiusAxis domain={[0, max]} tick={{ fontSize: 10 }} />
+          <PolarRadiusAxis domain={[0, max]} tick={{ fontSize: 11 }} />
           <Tooltip formatter={(value) => [`${Number(value).toFixed(1)}/${max}`, '评分']} />
           <Radar
             dataKey="value"
