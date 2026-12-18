@@ -653,14 +653,48 @@ async def run_task_background(
 # 数据库锁（方案 A8：DB 分布式锁）
 # ============================================================
 
+# 会话级 advisory lock 必须由同一物理连接持有和释放：业务会话（AsyncSession）在
+# commit 后会归还连接，解锁若落到池里另一条连接上，锁会悬浮在旧连接里永不释放
+# （表现为后续所有巡检/链路 lock_busy 静默跳过）。这里统一用独立连接持锁。
+_LOCK_CONNS: dict[str, Any] = {}
+
+
 async def try_advisory_lock(db: AsyncSession, key: str) -> bool:
-    """尝试获取 PG advisory lock（会话级）。调用方必须在结束时 release。"""
-    result = await db.execute(text("SELECT pg_try_advisory_lock(hashtext(:k))"), {"k": key})
-    return bool(result.scalar())
+    """尝试获取 PG advisory lock（会话级）。成功时由独立连接持有直到 unlock。"""
+    if key in _LOCK_CONNS:
+        return False
+    from app.db.session import engine
+
+    conn = await engine.connect()
+    try:
+        result = await conn.execute(
+            text("SELECT pg_try_advisory_lock(hashtext(:k)::bigint)"), {"k": key}
+        )
+        acquired = bool(result.scalar())
+        # 结束事务让连接回到 idle：会话级锁不随 commit 释放，但 idle in transaction
+        # 超过 idle_in_transaction_session_timeout 会被 PG 杀连接、锁提前丢失。
+        await conn.commit()
+    except Exception:
+        await conn.close()
+        raise
+    if not acquired:
+        await conn.close()
+        return False
+    _LOCK_CONNS[key] = conn
+    return True
 
 
 async def advisory_unlock(db: AsyncSession, key: str) -> None:
-    await db.execute(text("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": key})
+    conn = _LOCK_CONNS.pop(key, None)
+    if conn is None:
+        return
+    try:
+        await conn.execute(
+            text("SELECT pg_advisory_unlock(hashtext(:k)::bigint)"), {"k": key}
+        )
+        await conn.commit()
+    finally:
+        await conn.close()
 
 
 __all__ = [

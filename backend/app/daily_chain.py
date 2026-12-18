@@ -595,9 +595,15 @@ async def run_daily_chain(
             stage = "compass"
             summary["stages"]["compass"] = await _run_compass_stage(db, target)
             stage = "push"
-            summary["stages"]["push"] = await _run_push_stage(
-                db, target, summary["stages"]["compass"].get("card_id")
-            )
+            push_error: ChainStageError | None = None
+            try:
+                summary["stages"]["push"] = await _run_push_stage(
+                    db, target, summary["stages"]["compass"].get("card_id")
+                )
+            except ChainStageError as exc:
+                # 推送失败（如企业微信超时）不阻断复盘：纸面组合净值与复盘回填照常
+                # 执行，最后再把推送错误抛给外层统一告警。
+                push_error = exc
             stage = "review"
             summary["stages"]["review"] = await _run_review_stage(db, target)
             if summary["stages"]["review"].get("status") == "failed":
@@ -618,6 +624,8 @@ async def run_daily_chain(
                     )
                 except Exception:  # noqa: BLE001 - 告警失败不影响链路
                     logger.exception("复盘回填告警发送失败")
+            if push_error is not None:
+                raise push_error
             summary["status"] = TaskStatus.SUCCESS.value
             logger.info("盘后链路完成 trade_date=%s", target)
     except ChainStageError as exc:

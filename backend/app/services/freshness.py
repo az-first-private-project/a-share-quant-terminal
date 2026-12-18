@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -112,6 +112,16 @@ async def write_freshness(
             detail=detail,
         )
         update = {key: value for key, value in values.items() if key != "dataset"}
+        if trade_date is None:
+            # 无目标交易日的同步任务（分红/财务等）不覆盖已有覆盖日
+            update.pop("last_trade_date", None)
+        else:
+            # 历史补跑（catch_up）不能把已推进的覆盖日回退：只前进不后退。
+            # 否则补 12-17 会把 12-18 已成功的标记改回 12-17，盘后链路误判未就绪。
+            update["last_trade_date"] = func.greatest(
+                func.coalesce(MetaDataQuality.last_trade_date, trade_date),
+                trade_date,
+            )
     elif mode == "attempt":
         # 失败不清空历史成功信息；last_trade_date 只在新插入时写入。
         values["last_trade_date"] = trade_date
